@@ -1,0 +1,35 @@
+---
+import Mark from './Mark.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label={`${site.name} home`}>
+      <Mark size={32} />
+      <span class="brand-name">Pinhigh<span class="brass"> AI</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
+      <a href="/#contact" class="btn btn-primary btn-sm">Get a revenue audit</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        Menu
+      </summary>
+      <nav class="menu-panel" aria-label="Mobile">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/#contact" class="btn btn-primary btn-sm">Get a revenue audit</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  // Close the mobile menu after a link is tapped (same-page anchors don't reload).
+  document.querySelectorAll<HTMLDetailsElement>('.menu').forEach((menu) => {
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) menu.open = false;
+    });
+  });
+</script>

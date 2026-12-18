@@ -1,0 +1,41 @@
+---
+// Audit request form. Uses Netlify Forms: Netlify finds this form in the
+// built HTML and stores submissions (free tier, emails a notification).
+// On another host, point `action` at a form service such as Formspree.
+---
+<form
+  class="form"
+  name="audit"
+  method="POST"
+  action="/thanks"
+  data-netlify="true"
+  netlify-honeypot="company_website"
+>
+  <input type="hidden" name="form-name" value="audit" />
+  <p class="hp" aria-hidden="true">
+    <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <label class="field">Name
+    <input type="text" name="name" autocomplete="name" required />
+  </label>
+  <label class="field">Club or course
+    <input type="text" name="club" autocomplete="organization" required />
+  </label>
+  <label class="field">Work email
+    <input type="email" name="email" autocomplete="email" required />
+  </label>
+  <label class="field">Type of facility
+    <select name="facility">
+      <option>Private club</option>
+      <option>Public or daily-fee course</option>
+      <option>Resort</option>
+      <option>Municipal course</option>
+      <option>Other</option>
+    </select>
+  </label>
+  <label class="field"><span>What would you like to fix first? <span class="opt">(optional)</span></span>
+    <textarea name="message" rows="3"></textarea>
+  </label>
+  <button type="submit" class="btn btn-primary">Book my audit</button>
+  <p class="form-small">We reply within one business day. No spam, ever.</p>
+</form>
