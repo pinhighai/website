@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site, cta } from '../data/site';
+import { timeByRole } from '../data/mission';
 import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, integrations } from '../data/home';
 ---
 <Base>
@@ -100,6 +101,26 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         ))}
       </div>
       <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    </div>
+  </section>
+
+  <section id="time" class="band-ivory" aria-labelledby="time-home-h">
+    <div class="wrap section">
+      <div class="section-head">
+        <div class="eyebrow">Your time back</div>
+        <h2 id="time-home-h" class="h2">Every hour we automate is an hour your team gets back.</h2>
+        <p class="lead" style="font-size: 18px">The best thing AI can do for a club is give its people their time back. The routine calls, follow-ups and reports run on their own, so your staff can put those hours where a person makes the difference. Every monthly scorecard counts the hours returned.</p>
+      </div>
+      <ul class="roles roles-cards">
+        {timeByRole.slice(0, 3).map((r) => (
+          <li>
+            <h3>{r.role}</h3>
+            <p class="less"><span class="tag">Less</span>{r.less}</p>
+            <p class="more"><span class="tag">More</span>{r.more}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="time-link"><a href="/about/#mission">Read our mission</a></p>
     </div>
   </section>
 
