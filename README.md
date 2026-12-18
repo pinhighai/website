@@ -26,6 +26,7 @@ Needs Node 22 or newer.
 | Colors, fonts, all styling | `src/styles/global.css` |
 | Logo mark and icons | `src/components/Mark.astro`, `public/` (favicon, app icons, `og.png` share image) |
 | Security headers, redirects | `netlify.toml` |
+| Privacy policy, terms of use | `src/pages/privacy.astro`, `src/pages/terms.astro` |
 
 Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#7B5D2B` on ivory, for contrast), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for body text, JetBrains Mono for labels. Fonts are self-hosted through Fontsource (Latin subset only, declared and preloaded in `src/layouts/Base.astro`), so there are no Google Fonts calls.
 
@@ -38,6 +39,18 @@ Pricing shows "Scoped after the audit" until real prices are set. Email and phon
 **Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`).
 
 **Content Security Policy:** `netlify.toml` allows scripts only from the site itself, so don't add inline `<script>` tags or third-party scripts (analytics, chat widgets) without updating the policy.
+
+## Security
+
+This is a static site: no database, no login, no admin page and no server code, so most of the usual website-security checklist (admin URLs, plugin updates, firewalls for login pages) has nothing to attack here. What is in place:
+
+- **HTTPS everywhere.** Netlify issues and renews the certificate automatically, for `pinhighai.com` too once it's attached. `netlify.toml` adds HSTS so browsers always use HTTPS, plus a strict Content Security Policy and other hardening headers.
+- **Form spam.** The audit form has a hidden honeypot field, and Netlify Forms runs every submission through Akismet spam filtering. No CAPTCHA, which would mean loading Google scripts and adding tracking.
+- **Updates.** Dependabot (`.github/dependabot.yml`) opens a weekly pull request when Astro or the fonts have updates, and security fixes right away. The `Build and check` workflow builds every pull request and fails on high-severity vulnerabilities.
+- **Backups.** The code lives in GitHub (and every clone), and Netlify keeps every past deploy, so any version can be restored with one click under *Deploys*. Turn on email notifications for the `audit` form so every submission also lands in an inbox.
+- **Privacy.** No cookies, analytics or third-party scripts, so no cookie banner is needed. If analytics are ever added, update the privacy policy and the CSP, and revisit whether a consent banner is required.
+
+Account security lives outside this repository: two-factor authentication on GitHub, Netlify and the domain registrar, and domain privacy plus auto-renew at the registrar.
 
 ## Deploying
 

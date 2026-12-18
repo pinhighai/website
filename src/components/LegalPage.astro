@@ -1,0 +1,18 @@
+---
+// Shared layout for the privacy policy and terms pages: a narrow, readable
+// column of headings and paragraphs on the ivory band.
+import Base from '../layouts/Base.astro';
+
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="band-ivory">
+    <div class="wrap section legal">
+      <div class="eyebrow">Legal</div>
+      <h1 class="h2">{title}</h1>
+      <p class="legal-updated mono">Last updated {updated}</p>
+      <slot />
+    </div>
+  </section>
+</Base>
