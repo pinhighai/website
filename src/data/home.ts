@@ -23,7 +23,7 @@ export const holes = [
 
 export const platform = [
   {
-    code: '01 · Automate',
+    num: '01', name: 'Automate',
     items: [
       { title: 'Front Desk Agent', body: 'Answers every call and text, 24/7. Books, moves and cancels tee times right on your tee sheet.' },
       { title: 'Events and Outings Agent', body: 'Replies to outing, wedding and banquet inquiries in minutes, quotes from your rate card and follows up until the deposit lands.' },
@@ -31,7 +31,7 @@ export const platform = [
     ],
   },
   {
-    code: '02 · Measure',
+    num: '02', name: 'Measure',
     items: [
       { title: 'Club Intelligence', body: 'Tee sheet, POS, dining and dues in one live view. Revenue per tee time, per member and per round.' },
       { title: 'Member Insights', body: 'Engagement scores for every member and an early warning months before someone resigns.' },
@@ -39,7 +39,7 @@ export const platform = [
     ],
   },
   {
-    code: '03 · Grow',
+    num: '03', name: 'Grow',
     items: [
       { title: 'Full website rebuild', body: 'A custom, fast club website designed and built by our team, with one-click booking, Google and Apple Maps booking, and readiness for AI search.' },
       { title: 'Tee Sheet Growth Engine', body: 'Campaigns triggered by your own tee sheet data, managed ads and slow-time fill offers.' },
@@ -64,12 +64,19 @@ export const steps = [
   { code: '04 / Improve', title: 'Monthly scorecard', body: 'Revenue recovered, hours saved and what we tune next, reviewed with your GM.' },
 ];
 
-// Prices are placeholders until the founders confirm them.
+// Engagements are scoped after the free audit, so no list prices are shown yet.
 export const pricing = {
-  audit: { label: 'Revenue leak audit', price: 'Free', body: 'A 20-minute call and a written scorecard of all nine holes, with your top five fixes.' },
-  public: { label: 'Public and daily-fee', price: 'From $1,000', unit: '/mo', body: 'Front Desk Agent, Events and Outings Agent and a full website rebuild. More rounds booked direct, more outings closed, no missed calls.' },
-  private: { label: 'Private clubs', price: 'From $3,000', unit: '/mo', body: 'Club Intelligence, Member Insights, the automated board packet and Club AI Office. Your GM gets hours back every week.' },
-  website: { label: 'Website rebuilds', price: 'From $6,000', unit: 'one-time' },
+  audit: {
+    label: 'Revenue leak audit',
+    price: 'Free',
+    body: 'A 20-minute call and a written scorecard of all nine holes. You keep it whether you work with us or not.',
+    includes: ['All nine leaks scored', 'Your top five fixes, ranked by revenue', 'No obligation'],
+  },
+  engagements: [
+    { interest: 'public', title: 'Public and daily-fee courses', body: 'Front Desk Agent, Events and Outings Agent and a booking-first website. More rounds booked direct, more outings closed, no missed calls.', cta: 'Talk to us about your course' },
+    { interest: 'private', title: 'Private clubs', body: 'Club Intelligence, Member Insights, the automated board packet and Club AI Office. Your GM gets hours back every week.', cta: 'Talk to us about your club' },
+    { interest: 'website', title: 'Website rebuilds', body: 'Is your website older than your newest member? Designed and built in-house, on its own or with any plan.', cta: 'Get a website quote' },
+  ],
 };
 
 export const integrations = ['Tee sheet', 'Golf + F&B POS', 'Club management', 'Accounting', 'Email + SMS', 'Google + Meta ads'];

@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Contours from '../components/Contours.astro';
 import Mark from '../components/Mark.astro';
+import { cta } from '../data/site';
+import { team } from '../data/team';
 
 const principles = [
   { n: '01', title: 'Think like an owner', body: "We start with your P&L, not our product. If something won't pay for itself, we'll tell you." },
@@ -15,17 +16,16 @@ const principles = [
   title="About us"
   description="Pinhigh AI gives golf clubs the tools of a modern business: AI for the work that doesn't need a person, and numbers that show where revenue is won or lost."
 >
-  <div slot="top" class="relative" style="border-bottom: 1px solid var(--line)">
-    <Contours width={1200} height={900} rings={6} style="right: -380px; top: -260px" />
-    <Header />
+  <Contours slot="bg" width={1200} height={900} rings={6} style="right: -380px; top: -260px" />
+  <section style="border-bottom: 1px solid var(--line)" aria-labelledby="about-h">
     <div class="wrap about-hero">
       <div>
         <div class="eyebrow">About Pinhigh AI</div>
-        <h1 class="h1">Great clubs deserve the same intelligence as great companies.</h1>
+        <h1 id="about-h" class="h1">Great clubs deserve the same intelligence as great companies.</h1>
         <p class="lead">Golf clubs run on tradition, relationships and a staff that does too much by hand. We build the AI and automation that lets them run like the best-run businesses in the world, without losing what makes them a club.</p>
       </div>
     </div>
-  </div>
+  </section>
 
   <section class="band-ivory" aria-label="Our mission">
     <div class="wrap section mission" style="padding-top: 104px; padding-bottom: 104px">
@@ -48,7 +48,37 @@ const principles = [
     </div>
   </section>
 
-  <section class="band-deep" aria-labelledby="why-h">
+  <section class="band-deep" aria-labelledby="team-h">
+    <div class="wrap section">
+      <div class="section-head">
+        <div class="eyebrow">The team</div>
+        <h2 id="team-h" class="h2" style="font-size: clamp(32px, 3.6vw, 46px)">Avid golfers from Philadelphia.</h2>
+        <p class="lead" style="font-size: 18px">We've lived in and around Philly our whole lives, and we've played a lot of its courses. When we're not working on a club's business, we're usually on one.</p>
+      </div>
+      <ul class="team">
+        {team.map((p) => (
+          <li class="person">
+            <div class="photo">
+              {p.photo ? (
+                <img src={p.photo} alt={`Portrait of ${p.name}`} width="800" height="1000" loading="lazy" />
+              ) : (
+                <>
+                  <Contours width={600} height={600} rings={6} />
+                  <span class="initials" aria-hidden="true">{p.initials}</span>
+                </>
+              )}
+            </div>
+            <h3>{p.name}</h3>
+            <div class="role">{p.role}</div>
+            <p>{p.bio}</p>
+            <ul class="tags" aria-label={`About ${p.name.split(' ')[0]}`}>{p.tags.map((t) => <li>{t}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h">
     <div class="wrap section why" style="padding-top: 104px; padding-bottom: 104px">
       <div>
         <div class="eyebrow">Why "Pinhigh"</div>
@@ -68,7 +98,7 @@ const principles = [
       <ul class="principles">
         {principles.map((p) => (
           <li>
-            <div class="mono brass" style="font-size: 13px">{p.n}</div>
+            <span class="n">{p.n}</span>
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </li>
@@ -83,7 +113,7 @@ const principles = [
         <h2 id="cta-h" class="h2" style="font-size: clamp(32px, 3.8vw, 50px)">Golfers who build AI. Based in Pennsylvania.</h2>
         <p class="lead" style="font-size: 18px">Working with private clubs, public courses and resorts across the country.</p>
       </div>
-      <a href="/#contact" class="btn btn-primary">Book a free revenue audit</a>
+      <a href={cta.href} class="btn btn-primary">{cta.label}</a>
     </div>
   </section>
 </Base>

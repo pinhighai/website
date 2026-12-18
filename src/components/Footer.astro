@@ -7,7 +7,7 @@ const contact = [site.email, site.phone].filter(Boolean);
   <div class="wrap">
     <div><strong>{site.name}</strong> · {site.tagline}</div>
     <nav aria-label="Footer">
-      <a href="/about">About</a>
+      <a href="/about/">About</a>
       <a href="/#pricing">Pricing</a>
       <a href="/#contact">Contact</a>
       {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}

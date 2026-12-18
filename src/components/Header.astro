@@ -1,7 +1,7 @@
 ---
 import Mark from './Mark.astro';
-import { nav, site } from '../data/site';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+import { nav, site, cta } from '../data/site';
+const path = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -11,25 +11,40 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </a>
     <nav class="nav" aria-label="Main">
       {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
-      <a href="/#contact" class="btn btn-primary btn-sm">Get a revenue audit</a>
+      <a href={cta.href} class="btn btn-primary btn-sm">{cta.label}</a>
     </nav>
     <details class="menu">
-      <summary aria-label="Open menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
-        Menu
+      <summary>
+        <svg class="i-open" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        <svg class="i-close" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        <span class="l-open">Menu</span><span class="l-close">Close</span>
       </summary>
       <nav class="menu-panel" aria-label="Mobile">
-        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
-        <a href="/#contact" class="btn btn-primary btn-sm">Get a revenue audit</a>
+        {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
+        <a href={cta.href} class="btn btn-primary btn-sm">{cta.label}</a>
       </nav>
     </details>
   </div>
 </header>
 <script>
-  // Close the mobile menu after a link is tapped (same-page anchors don't reload).
+  // Phone menu: close on Escape, on a tap outside, and after a link is tapped.
+  // Without JavaScript the native <details> still opens and closes.
   document.querySelectorAll<HTMLDetailsElement>('.menu').forEach((menu) => {
+    const summary = menu.querySelector('summary')!;
+    const close = (refocus: boolean) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (refocus) summary.focus();
+    };
     menu.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) menu.open = false;
+      if ((e.target as HTMLElement).closest('.menu-panel a')) close(false);
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close(true);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) close(false);
+    });
+    menu.addEventListener('toggle', () => document.body.classList.toggle('menu-open', menu.open));
   });
 </script>

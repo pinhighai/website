@@ -1,23 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Contours from '../components/Contours.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { site } from '../data/site';
+import { site, cta } from '../data/site';
 import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, integrations } from '../data/home';
 ---
 <Base>
-  <div slot="top" class="hero relative">
-    <Contours width={1400} height={1000} style="right: -360px; top: -180px" />
-    <Header />
+  <Contours slot="bg" width={1400} height={1000} style="right: -360px; top: -180px" />
+  <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-inner">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="pill"><b>NEW</b>AI agents for private clubs and public courses</div>
-          <h1 class="h1">Find the holes in your club's business.<span class="brass"> Then close them.</span></h1>
+          <h1 id="hero-h" class="h1">Find the holes in your club's business.<span class="brass"> Then close them.</span></h1>
           <p class="lead">Pinhigh AI connects your tee sheet, POS and member data, automates the work that doesn't need a person, and shows you the numbers that quietly decide your revenue.</p>
           <div class="actions">
-            <a href="#contact" class="btn btn-primary">Get a free revenue audit</a>
+            <a href="#contact" class="btn btn-primary" data-interest="audit">{cta.label}</a>
             <a href="#platform" class="btn btn-ghost">See the platform</a>
           </div>
         </div>
@@ -50,30 +48,29 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         </ul>
       </div>
     </div>
-  </div>
+  </section>
 
   <section id="leaks" class="band-ivory" aria-labelledby="leaks-h">
-    <div class="wrap section">
-      <div class="split-head">
-        <div>
-          <div class="eyebrow">The front nine of revenue leaks</div>
-          <h2 id="leaks-h" class="h2">Every club loses money in the same nine places.</h2>
-        </div>
-        <p>We think like an owner, not a vendor. Our audit scores your club on each one and shows you what it's costing.</p>
+    <div class="wrap section scorecard-layout">
+      <div class="scorecard-head">
+        <div class="eyebrow">The front nine of revenue leaks</div>
+        <h2 id="leaks-h" class="h2">Every club loses money in the same nine places.</h2>
+        <p>We think like an owner, not a vendor. The free audit scores your club on each hole and shows you what it's costing.</p>
+        <div><a href="/?interest=audit#contact" data-interest="audit" class="btn btn-primary">{cta.label}</a></div>
       </div>
-      <ol class="holes">
-        {holes.map((h) => (
-          <li class="hole">
-            <div class="hole-top">
-              <span>HOLE {h.n}</span>
-              <svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><line x1="16" y1="9" x2="16" y2="31" stroke="#13251C" stroke-width="3" stroke-linecap="round"></line><path d="M17 9 L29 13.5 L17 18 Z" fill="#8A6A33"></path></svg>
-            </div>
-            <h3>{h.title}</h3>
-            <p class="body">{h.body}</p>
-            <div class="tracked">Tracked as · {h.metric}</div>
-          </li>
-        ))}
-      </ol>
+      <div>
+        <div class="scorecard-cols" aria-hidden="true"><span>Hole</span><span>Leak</span><span>Tracked as</span></div>
+        <ol class="scorecard">
+          {holes.map((h) => (
+            <li class="leak">
+              <span class="n"><span class="sr-only">Hole </span>{h.n}</span>
+              <h3>{h.title}</h3>
+              <span class="tracked">{h.metric}</span>
+              <p>{h.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -84,19 +81,25 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         <h2 id="platform-h" class="h2">Automate. Measure. Grow.</h2>
         <p class="lead" style="font-size: 18px">AI agents that take work off your staff, a data layer that finally shows the whole club, and a demand engine that fills the tee sheet and the membership roster.</p>
       </div>
-      <div class="cards">
+      <div class="pillars swipe" tabindex="0" role="region" aria-label="Platform: Automate, Measure, Grow">
         {platform.map((col) => (
-          <div class="card">
-            <div class="eyebrow">{col.code}</div>
-            {col.items.map((it) => (
-              <div class="card-item">
-                <h3 class="h3">{it.title}</h3>
-                <p class="body">{it.body}</p>
-              </div>
-            ))}
+          <div class="pillar">
+            <div class="pillar-head">
+              <span class="num">{col.num}</span>
+              <h3>{col.name}</h3>
+            </div>
+            <ul>
+              {col.items.map((it) => (
+                <li>
+                  <h4>{it.title}</h4>
+                  <p class="body">{it.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
     </div>
   </section>
 
@@ -106,15 +109,16 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         <div class="eyebrow">Club intelligence</div>
         <h2 id="metrics-h" class="h2">The numbers your software never showed you.</h2>
       </div>
-      <div class="grid-metrics">
+      <ul class="kpis swipe" tabindex="0" aria-label="Club intelligence metrics">
         {metrics.map((m) => (
-          <div class="outline-card">
+          <li class="kpi">
             <div class="code">{m.code}</div>
-            <h3 class="h3">{m.name}</h3>
+            <h3>{m.name}</h3>
             <p class="body">{m.body}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
     </div>
   </section>
 
@@ -124,10 +128,11 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         <div class="eyebrow">How we work</div>
         <h2 id="process-h" class="h2">Live in weeks. No rip‑and‑replace.</h2>
       </div>
-      <ol class="steps">
-        {steps.map((s) => (
+      <ol class="timeline">
+        {steps.map((s, i) => (
           <li>
-            <div class="code">{s.code}</div>
+            <span class="dotnum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="code">{s.code.split('/')[1].trim()}</span>
             <h3 class="h3">{s.title}</h3>
             <p class="body">{s.body}</p>
           </li>
@@ -138,39 +143,32 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
 
   <section id="pricing" aria-labelledby="pricing-h">
     <div class="wrap section" style="padding-top: 0">
-      <div class="section-head" style="margin-bottom: 40px">
+      <div class="section-head">
         <div class="eyebrow">Pricing</div>
-        <h2 id="pricing-h" class="h2">Priced against what we recover.</h2>
+        <h2 id="pricing-h" class="h2">Start free. Pay for what moves the needle.</h2>
       </div>
-      <div class="price-grid">
-        <div class="price">
+      <div class="pricing">
+        <div class="audit-offer">
           <div class="label">{pricing.audit.label}</div>
           <div class="amount">{pricing.audit.price}</div>
-          <p class="body">{pricing.audit.body}</p>
+          <p>{pricing.audit.body}</p>
+          <ul>{pricing.audit.includes.map((x) => <li>{x}</li>)}</ul>
+          <a href="/?interest=audit#contact" data-interest="audit" class="btn">{cta.label}</a>
         </div>
-        <div class="price featured">
-          <div class="label">{pricing.public.label}</div>
-          <div class="amount">{pricing.public.price}<span class="unit"> {pricing.public.unit}</span></div>
-          <p class="body">{pricing.public.body}</p>
-        </div>
-        <div class="price">
-          <div class="label">{pricing.private.label}</div>
-          <div class="amount">{pricing.private.price}<span class="unit"> {pricing.private.unit}</span></div>
-          <p class="body">{pricing.private.body}</p>
-        </div>
+        <ul class="engagements">
+          {pricing.engagements.map((e) => (
+            <li class="engagement">
+              <div class="txt">
+                <span class="scope">Scoped after the audit</span>
+                <h3>{e.title}</h3>
+                <p class="body">{e.body}</p>
+              </div>
+              <a href={`/?interest=${e.interest}#contact`} data-interest={e.interest} class="btn btn-ghost btn-sm">{e.cta}</a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div class="rebuild">
-        <div>
-          <div class="eyebrow" style="letter-spacing: 0.04em">{pricing.website.label}</div>
-          <div class="big">Is your website older than your newest member? We'll rebuild it.</div>
-          <p class="body">Designed and built in-house, with booking, events and membership inquiries wired straight into the platform. On its own or with any plan.</p>
-        </div>
-        <div class="rebuild-cta">
-          <div class="amount">{pricing.website.price}<span class="unit"> {pricing.website.unit}</span></div>
-          <a href="#contact" class="btn btn-primary btn-sm">Get a website quote</a>
-        </div>
-      </div>
-      <p class="price-note">Every engagement is scoped after the free audit. Setup fees depend on your systems and the agents you turn on.</p>
+      <p class="price-note">Every engagement is priced after the free audit, based on your systems, the agents you turn on and the revenue we can recover.</p>
     </div>
   </section>
 

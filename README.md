@@ -17,17 +17,27 @@ Needs Node 22 or newer.
 
 | What | File |
 | --- | --- |
-| Company email, phone, nav links | `src/data/site.ts` |
-| Homepage copy, leaks, metrics, prices | `src/data/home.ts` |
+| Company email, phone, nav links, main button label | `src/data/site.ts` |
+| Homepage copy, leaks, metrics, pricing | `src/data/home.ts` |
+| Founders, bios and headshots | `src/data/team.ts`, photos in `public/team/` |
 | Homepage layout | `src/pages/index.astro` |
 | About us and mission statement | `src/pages/about.astro` |
 | Audit request form | `src/components/ContactForm.astro` |
 | Colors, fonts, all styling | `src/styles/global.css` |
-| Logo mark | `src/components/Mark.astro`, `public/favicon.svg` |
+| Logo mark and icons | `src/components/Mark.astro`, `public/` (favicon, app icons, `og.png` share image) |
+| Security headers, redirects | `netlify.toml` |
 
-Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#8A6A33` on ivory), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for body text, JetBrains Mono for labels. Fonts are self-hosted through Fontsource, so there are no Google Fonts calls.
+Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#7B5D2B` on ivory, for contrast), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for body text, JetBrains Mono for labels. Fonts are self-hosted through Fontsource (Latin subset only, declared and preloaded in `src/layouts/Base.astro`), so there are no Google Fonts calls.
 
-Prices on the homepage are placeholders until confirmed. Email and phone are blank in `site.ts` and hidden until filled in.
+Pricing shows "Scoped after the audit" until real prices are set. Email and phone are blank in `site.ts` and hidden until filled in.
+
+**Headshots:** drop a portrait photo (about 800×1000px) in `public/team/` and set `photo` for that person in `src/data/team.ts`. Until then a monogram tile is shown.
+
+**Site address:** canonical links, share tags and the sitemap use Netlify's `URL` build variable, which is the site's primary domain. It's `pinhighai.netlify.app` today and switches to `pinhighai.com` automatically once that domain is set as primary in Netlify. Set `SITE_URL` in Netlify to override it.
+
+**Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`).
+
+**Content Security Policy:** `netlify.toml` allows scripts only from the site itself, so don't add inline `<script>` tags or third-party scripts (analytics, chat widgets) without updating the policy.
 
 ## Deploying
 

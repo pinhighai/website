@@ -1,13 +1,25 @@
 ---
-// Audit request form. Uses Netlify Forms: Netlify finds this form in the
-// built HTML and stores submissions (free tier, emails a notification).
-// On another host, point `action` at a form service such as Formspree.
+// Audit and quote request form, handled by Netlify Forms (no backend).
+// With JavaScript it sends in the background and shows sending, error and
+// field messages; without JavaScript it falls back to a normal form post.
+// Links can preselect the request type: /?interest=website#contact
+import { cta } from '../data/site';
+
+const interests = [
+  { value: 'audit', label: 'A free revenue audit' },
+  { value: 'public', label: 'AI for a public or daily-fee course' },
+  { value: 'private', label: 'AI for a private club' },
+  { value: 'website', label: 'A website rebuild' },
+  { value: 'unsure', label: 'Not sure yet' },
+];
+const notBlank = '.*\\S.*';
 ---
 <form
   class="form"
+  id="audit-form"
   name="audit"
   method="POST"
-  action="/thanks"
+  action="/thanks/"
   data-netlify="true"
   netlify-honeypot="company_website"
 >
@@ -15,27 +27,130 @@
   <p class="hp" aria-hidden="true">
     <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
   </p>
-  <label class="field">Name
-    <input type="text" name="name" autocomplete="name" required />
-  </label>
-  <label class="field">Club or course
-    <input type="text" name="club" autocomplete="organization" required />
-  </label>
-  <label class="field">Work email
-    <input type="email" name="email" autocomplete="email" required />
-  </label>
-  <label class="field">Type of facility
-    <select name="facility">
+
+  <div class="field">
+    <label for="f-name">Name</label>
+    <input id="f-name" type="text" name="name" autocomplete="name" required maxlength="100" pattern={notBlank} aria-describedby="e-name" />
+    <span class="err" id="e-name" aria-live="polite"></span>
+  </div>
+  <div class="field">
+    <label for="f-club">Club or course</label>
+    <input id="f-club" type="text" name="club" autocomplete="organization" required maxlength="120" pattern={notBlank} aria-describedby="e-club" />
+    <span class="err" id="e-club" aria-live="polite"></span>
+  </div>
+  <div class="field">
+    <label for="f-email">Work email</label>
+    <input id="f-email" type="email" name="email" autocomplete="email" required maxlength="254"
+      pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" aria-describedby="e-email" />
+    <span class="err" id="e-email" aria-live="polite"></span>
+  </div>
+  <div class="field">
+    <label for="f-facility">Type of facility</label>
+    <select id="f-facility" name="facility" required aria-describedby="e-facility">
+      <option value="" disabled selected>Choose one…</option>
       <option>Private club</option>
       <option>Public or daily-fee course</option>
       <option>Resort</option>
       <option>Municipal course</option>
       <option>Other</option>
     </select>
-  </label>
-  <label class="field"><span>What would you like to fix first? <span class="opt">(optional)</span></span>
-    <textarea name="message" rows="3"></textarea>
-  </label>
-  <button type="submit" class="btn btn-primary">Book my audit</button>
+    <span class="err" id="e-facility" aria-live="polite"></span>
+  </div>
+  <div class="field">
+    <label for="f-interest">I'm interested in</label>
+    <select id="f-interest" name="interest">
+      {interests.map((i) => <option value={i.value}>{i.label}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-message">What would you like to fix first? <span class="opt">(optional)</span></label>
+    <textarea id="f-message" name="message" rows="3" maxlength="2000"></textarea>
+  </div>
+
+  <div class="form-alert" id="form-alert" role="alert" hidden></div>
+  <button type="submit" class="btn btn-primary">
+    <span class="when-idle">{cta.label}</span><span class="when-busy">Sending…</span>
+  </button>
   <p class="form-small">We reply within one business day. No spam, ever.</p>
 </form>
+
+<script>
+  const form = document.getElementById('audit-form') as HTMLFormElement | null;
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const alertBox = form.querySelector<HTMLElement>('#form-alert')!;
+    const interest = form.querySelector<HTMLSelectElement>('#f-interest')!;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type="hidden"]):not([name="company_website"]), select, textarea'));
+
+    // Preselect the request type from ?interest=… (set by buttons around the site).
+    const applyInterest = () => {
+      const want = new URLSearchParams(location.search).get('interest');
+      if (want && Array.from(interest.options).some((o) => o.value === want)) interest.value = want;
+    };
+    applyInterest();
+    document.querySelectorAll<HTMLAnchorElement>('a[data-interest]').forEach((a) => {
+      a.addEventListener('click', () => {
+        interest.value = a.dataset.interest!;
+      });
+    });
+
+    // Our own messages instead of the browser's bubbles.
+    form.noValidate = true;
+    const messageFor = (el: (typeof fields)[number]) => {
+      const v = el.validity;
+      if (v.valid) return '';
+      const name = (form.querySelector(`label[for="${el.id}"]`)?.firstChild?.textContent ?? 'This field').trim();
+      if (v.valueMissing || (v.patternMismatch && el.type === 'text')) {
+        return el.tagName === 'SELECT' ? `Please choose a ${name.toLowerCase()}.` : `Please enter your ${name.toLowerCase()}.`;
+      }
+      if (el.type === 'email') return 'Please enter a full email address, like name@yourclub.com.';
+      if (v.tooLong) return 'That is a little long. Please shorten it.';
+      return el.validationMessage;
+    };
+    const showError = (el: (typeof fields)[number]) => {
+      const msg = messageFor(el);
+      const box = document.getElementById(el.getAttribute('aria-describedby') ?? '');
+      if (box) box.textContent = msg;
+      el.toggleAttribute('aria-invalid', !!msg);
+      return !msg;
+    };
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value) showError(el); });
+      el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) showError(el); });
+      el.addEventListener('change', () => { if (el.hasAttribute('aria-invalid')) showError(el); });
+    });
+
+    const setBusy = (busy: boolean) => {
+      button.disabled = busy;
+      form.setAttribute('aria-busy', String(busy));
+      form.classList.toggle('is-busy', busy);
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.classList.contains('is-busy')) return;
+      alertBox.hidden = true;
+      const bad = fields.filter((el) => !showError(el));
+      if (bad.length) {
+        bad[0].focus();
+        return;
+      }
+      setBusy(true);
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        location.assign(form.getAttribute('action') ?? '/thanks/');
+      } catch {
+        setBusy(false);
+        alertBox.textContent = "Sorry, that didn't go through. Your details are still here, so please try again in a moment.";
+        alertBox.hidden = false;
+        button.focus();
+      }
+    });
+  }
+</script>
