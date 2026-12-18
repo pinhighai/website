@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Contours from '../components/Contours.astro';
+import Mark from '../components/Mark.astro';
+
+const principles = [
+  { n: '01', title: 'Think like an owner', body: "We start with your P&L, not our product. If something won't pay for itself, we'll tell you." },
+  { n: '02', title: 'Work with what you have', body: 'We plug into your tee sheet, POS and club software. No rip-and-replace, no retraining your whole staff.' },
+  { n: '03', title: 'People first', body: 'AI takes the routine work so your staff can focus on the relationships that make a club worth joining.' },
+  { n: '04', title: 'Show the math', body: 'Every recommendation comes with a number, and every month comes with a scorecard of what we recovered.' },
+];
+---
+<Base
+  title="About us"
+  description="Pinhigh AI gives golf clubs the tools of a modern business: AI for the work that doesn't need a person, and numbers that show where revenue is won or lost."
+>
+  <div slot="top" class="relative" style="border-bottom: 1px solid var(--line)">
+    <Contours width={1200} height={900} rings={6} style="right: -380px; top: -260px" />
+    <Header />
+    <div class="wrap about-hero">
+      <div>
+        <div class="eyebrow">About Pinhigh AI</div>
+        <h1 class="h1">Great clubs deserve the same intelligence as great companies.</h1>
+        <p class="lead">Golf clubs run on tradition, relationships and a staff that does too much by hand. We build the AI and automation that lets them run like the best-run businesses in the world, without losing what makes them a club.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="band-ivory" aria-label="Our mission">
+    <div class="wrap section mission" style="padding-top: 104px; padding-bottom: 104px">
+      <h2 class="eyebrow" style="font-weight: 400">Our mission</h2>
+      <p>Our mission is to give every golf club the tools of a modern business: AI that handles the work that doesn't need a person, and numbers that show where revenue is won or lost. That way the people who run the club can spend their time on members and golfers.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-h">
+    <div class="wrap section two-col">
+      <div>
+        <div class="eyebrow">Our story</div>
+        <h2 id="story-h" class="h2" style="font-size: clamp(32px, 3.6vw, 46px)">Started on the course.</h2>
+      </div>
+      <div>
+        <p>We play the game, and we build AI systems for a living. The more courses we played, the more we noticed the same things: phones that ring out on a Saturday morning, outing inquiries that wait days for a reply, and managers building board reports by hand late at night.</p>
+        <p>Clubs already have software for tee sheets, point of sale and billing. What they don't have is anyone looking at the business as a whole and asking where the money is leaking and what could run on its own.</p>
+        <p>So we built Pinhigh AI to do exactly that. We connect to the systems a club already runs, put AI agents on the repetitive work, and give owners and GMs a clear view of the numbers that drive revenue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-deep" aria-labelledby="why-h">
+    <div class="wrap section why" style="padding-top: 104px; padding-bottom: 104px">
+      <div>
+        <div class="eyebrow">Why "Pinhigh"</div>
+        <h2 id="why-h" class="h2" style="font-size: clamp(32px, 3.6vw, 46px)">Distance dialed in.</h2>
+        <p>In golf, a shot that finishes pin high has the distance exactly right, level with the flag. That's what we want for every club we work with: decisions made with the right numbers, so the next move is a short one.</p>
+      </div>
+      <div class="mark"><Mark size={260} label="Pinhigh AI crosshair mark" /></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="principles-h">
+    <div class="wrap section">
+      <div class="section-head" style="margin-bottom: 44px">
+        <div class="eyebrow">How we work</div>
+        <h2 id="principles-h" class="h2" style="font-size: clamp(32px, 3.6vw, 46px)">Four principles we don't bend on.</h2>
+      </div>
+      <ul class="principles">
+        {principles.map((p) => (
+          <li>
+            <div class="mono brass" style="font-size: 13px">{p.n}</div>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-deep cta-band" aria-labelledby="cta-h" style="border-bottom: 0">
+    <div class="wrap">
+      <div>
+        <h2 id="cta-h" class="h2" style="font-size: clamp(32px, 3.8vw, 50px)">Golfers who build AI. Based in Pennsylvania.</h2>
+        <p class="lead" style="font-size: 18px">Working with private clubs, public courses and resorts across the country.</p>
+      </div>
+      <a href="/#contact" class="btn btn-primary">Book a free revenue audit</a>
+    </div>
+  </section>
+</Base>
