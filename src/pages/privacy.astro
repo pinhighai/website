@@ -1,0 +1,52 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import ContactLine from '../components/ContactLine.astro';
+import { site } from '../data/site';
+---
+<LegalPage
+  title="Privacy policy"
+  description="What Pinhigh AI collects through this website, why, who it's shared with, and how to ask us to see or delete it."
+  updated="December 18, 2026"
+>
+  <p>This policy explains what {site.legalName} ("Pinhigh AI", "we", "us") collects when you visit this website or contact us through it, and what we do with it. The short version: we only collect what you type into our form, we use it to reply to you, and we never sell it.</p>
+
+  <h2>What we collect</h2>
+  <p><strong>What you send us.</strong> When you request an audit or contact us through the form, we receive your name, your club or course, your work email, the type of facility, what you're interested in, and any message you write.</p>
+  <p><strong>Basic technical data.</strong> Like every website, our hosting provider automatically receives technical details from your browser when you load a page, such as your IP address, browser type and the page requested. This is used to deliver the site and protect it from abuse. We don't use it to identify or profile you.</p>
+
+  <h2>Cookies and tracking</h2>
+  <p>This website does not set cookies, does not run analytics or advertising tools, and does not load scripts from other companies. Because we don't track visitors, we don't need a cookie banner, and we treat browser "Do Not Track" and Global Privacy Control signals as already honored. If that ever changes, we'll update this policy first and ask for consent where the law requires it.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To reply to your request, schedule and run an audit, and send you information you asked for.</li>
+    <li>To keep a record of our conversations with clubs and courses we work with or may work with.</li>
+    <li>To operate and secure this website, including filtering spam.</li>
+    <li>To meet legal obligations.</li>
+  </ul>
+  <p>We don't sell your personal information, and we don't share it for advertising.</p>
+
+  <h2>Who we share it with</h2>
+  <p>We share it only with service providers that help us run the business, under their own privacy and security commitments. Today that means Netlify, which hosts this website and receives form submissions for us, and the email service we use to reply. We may also disclose information if the law requires it, to protect our rights or the safety of others, or as part of a sale or reorganization of the business.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep form submissions for as long as we're in conversation with you or working together, and for a reasonable time afterward for our records. You can ask us to delete it at any time.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can also tell us to stop contacting you, and we will. We honor these requests for everyone, whatever state you live in. To make a request, <ContactLine />.</p>
+
+  <h2>Security</h2>
+  <p>The website is served only over encrypted HTTPS connections, and access to form submissions is limited to the people at Pinhigh AI who need it. No system is perfectly secure, but we work to protect what you share with us.</p>
+
+  <h2>Information from client engagements</h2>
+  <p>Data a club shares with us during an audit or project, such as tee sheet, point-of-sale or member data, is not covered by this policy. It is handled under the written agreement we sign with that club.</p>
+
+  <h2>Children</h2>
+  <p>This website is meant for businesses and is not directed at children under 13. We don't knowingly collect information from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy, we'll post the new version here and update the date at the top.</p>
+
+  <h2>Contact us</h2>
+  <p>Questions about this policy? Please <ContactLine />.</p>
+</LegalPage>

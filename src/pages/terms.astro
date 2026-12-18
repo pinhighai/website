@@ -1,0 +1,42 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import ContactLine from '../components/ContactLine.astro';
+import { site } from '../data/site';
+---
+<LegalPage
+  title="Terms of use"
+  description="The terms that apply when you use the Pinhigh AI website."
+  updated="December 18, 2026"
+>
+  <p>These terms apply to your use of this website, which is run by {site.legalName}, a Pennsylvania limited liability company ("Pinhigh AI", "we", "us"). By using the site, you agree to them. If you don't agree, please don't use the site.</p>
+
+  <h2>Information only</h2>
+  <p>This website describes our services for general information. Nothing on it is a binding offer, a guarantee of results, or professional advice for your specific club. Any figures, examples and estimates are illustrations. Audits, projects and other services are provided only under a separate written agreement, and that agreement's terms control.</p>
+
+  <h2>Our content</h2>
+  <p>The text, design, logo and graphics on this site belong to Pinhigh AI or are used with permission. You're welcome to view, share links to and print pages for your own business use. Please don't copy, republish or sell our content, or use our name or logo, without our written permission. Names of other companies and products mentioned here belong to their owners and don't imply an endorsement.</p>
+
+  <h2>Using the site responsibly</h2>
+  <p>Please don't misuse the site. That includes trying to break into it or disrupt it, scanning or scraping it in bulk, sending spam or false information through our form, or using it for anything unlawful.</p>
+
+  <h2>What you send us</h2>
+  <p>When you send us information through the site, you confirm it's accurate and that you're allowed to share it. Our <a href="/privacy/">privacy policy</a> explains how we handle it.</p>
+
+  <h2>Links to other sites</h2>
+  <p>If we link to another website, we're not responsible for its content or how it handles your information.</p>
+
+  <h2>No warranties</h2>
+  <p>The site is provided "as is" and "as available". To the extent the law allows, we make no warranties about it, including that it will always be available, error-free or free of harmful components.</p>
+
+  <h2>Limit of liability</h2>
+  <p>To the extent the law allows, Pinhigh AI will not be liable for any indirect, incidental, special or consequential damages, or for lost profits or data, arising from your use of this website. This section covers the website only. Our responsibilities for paid services are set out in the agreement for those services.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to its conflict of law rules. Any dispute about the website will be handled in the state or federal courts located in Pennsylvania.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms from time to time. The new version applies once it's posted here with a new date at the top.</p>
+
+  <h2>Contact us</h2>
+  <p>Questions about these terms? Please <ContactLine />.</p>
+</LegalPage>

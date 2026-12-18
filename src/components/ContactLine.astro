@@ -1,0 +1,8 @@
+---
+// How to reach us about the legal pages: the company email once it exists,
+// otherwise the audit form.
+import { site } from '../data/site';
+---
+{site.email
+  ? <Fragment>email us at <a href={`mailto:${site.email}`}>{site.email}</a></Fragment>
+  : <Fragment>send us a note through the <a href="/#contact">contact form</a> on our homepage</Fragment>}

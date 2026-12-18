@@ -10,6 +10,8 @@ const contact = [site.email, site.phone].filter(Boolean);
       <a href="/about/">About</a>
       <a href="/#pricing">Pricing</a>
       <a href="/#contact">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
       {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>}
     </nav>

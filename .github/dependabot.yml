@@ -1,0 +1,17 @@
+# Keeps the site's building blocks current. Dependabot opens a pull request
+# when Astro, the fonts or the build actions have an update, grouped into one
+# weekly PR (security fixes come right away).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ['*']
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
