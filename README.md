@@ -31,7 +31,11 @@ Prices on the homepage are placeholders until confirmed. Email and phone are bla
 
 ## Deploying
 
-The site is set up for **Netlify** (free tier), because the audit form uses Netlify Forms and needs no backend:
+Live at **https://pinhighai.netlify.app** (Netlify project `pinhighai`, free tier). The audit form uses Netlify Forms, so there is no backend.
+
+This repository is public on purpose: Netlify's free plan won't build private repositories owned by a GitHub organization. Keep secrets out of it; put any keys in Netlify's environment variables instead.
+
+To set it up again from scratch:
 
 1. In Netlify, choose *Add new site → Import from Git* and pick `pinhighai/website`. Build settings come from `netlify.toml`.
 2. Under *Forms*, turn on form detection, then add an email notification for the `audit` form.
