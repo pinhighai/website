@@ -4,17 +4,18 @@ import Contours from '../components/Contours.astro';
 import Mark from '../components/Mark.astro';
 import { cta } from '../data/site';
 import { team } from '../data/team';
+import { mission, timeSteps, timeByRole } from '../data/mission';
 
 const principles = [
   { n: '01', title: 'Think like an owner', body: "We start with your P&L, not our product. If something won't pay for itself, we'll tell you." },
   { n: '02', title: 'Work with what you have', body: 'We plug into your tee sheet, POS and club software. No rip-and-replace, no retraining your whole staff.' },
-  { n: '03', title: 'People first', body: 'AI takes the routine work so your staff can focus on the relationships that make a club worth joining.' },
+  { n: '03', title: 'Time back, people first', body: 'AI takes the routine work so your staff get their hours back for the members and golfers who make a club worth joining.' },
   { n: '04', title: 'Show the math', body: 'Every recommendation comes with a number, and every month comes with a scorecard of what we recovered.' },
 ];
 ---
 <Base
   title="About us"
-  description="Pinhigh AI gives golf clubs the tools of a modern business: AI for the work that doesn't need a person, and numbers that show where revenue is won or lost."
+  description="Pinhigh AI gives the people who run golf clubs their time back: AI handles the work that doesn't need a person, so every hour saved goes to members, golfers and growing the club."
 >
   <Contours slot="bg" width={1200} height={900} rings={6} style="right: -380px; top: -260px" />
   <section style="border-bottom: 1px solid var(--line)" aria-labelledby="about-h">
@@ -27,10 +28,46 @@ const principles = [
     </div>
   </section>
 
-  <section class="band-ivory" aria-label="Our mission">
+  <section id="mission" class="band-ivory" aria-label="Our mission">
     <div class="wrap section mission" style="padding-top: 104px; padding-bottom: 104px">
       <h2 class="eyebrow" style="font-weight: 400">Our mission</h2>
-      <p>Our mission is to give every golf club the tools of a modern business: AI that handles the work that doesn't need a person, and numbers that show where revenue is won or lost. That way the people who run the club can spend their time on members and golfers.</p>
+      <p>{mission.statement}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="time-h">
+    <div class="wrap section">
+      <div class="two-col time-intro">
+        <div>
+          <div class="eyebrow">Your time back</div>
+          <h2 id="time-h" class="h2" style="font-size: clamp(32px, 3.6vw, 46px)">{mission.heading}</h2>
+        </div>
+        <div>{mission.paragraphs.map((t) => <p>{t}</p>)}</div>
+      </div>
+
+      <ol class="time-steps">
+        {timeSteps.map((s) => (
+          <li>
+            <span class="n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="time-roles">
+        <h3 class="h3 time-roles-h">Where the time goes instead</h3>
+        <div class="roles-cols" aria-hidden="true"><span>Role</span><span>Less of this</span><span>More of this</span></div>
+        <ul class="roles">
+          {timeByRole.map((r) => (
+            <li>
+              <h4>{r.role}</h4>
+              <p class="less"><span class="sr-only">Less of: </span>{r.less}</p>
+              <p class="more"><span class="sr-only">More of: </span>{r.more}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
