@@ -22,7 +22,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thanks|404)\/?$/.test(page),
+      filter: (page) => !/\/(thanks|unsubscribe|unsubscribed|404)\/?$/.test(page),
     }),
   ],
 });

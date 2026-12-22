@@ -25,6 +25,7 @@ Needs Node 22 or newer.
 | Leak calculator | `src/components/Calculator.astro` |
 | About us and mission statement | `src/pages/about.astro` |
 | Audit request form | `src/components/ContactForm.astro` |
+| Email opt-out page and its confirmation | `src/pages/unsubscribe.astro`, `src/pages/unsubscribed.astro` |
 | Colors, fonts, all styling | `src/styles/global.css` |
 | Logo mark and icons | `src/components/Mark.astro`, `public/` (favicon, app icons, `og.png` share image) |
 | Security headers, redirects | `netlify.toml` |
@@ -39,6 +40,8 @@ Pricing shows "Scoped after the audit" until real prices are set. Email and phon
 **Site address:** canonical links, share tags and the sitemap use Netlify's `URL` build variable, which is the site's primary domain. It's `pinhighai.netlify.app` today and switches to `pinhighai.com` automatically once that domain is set as primary in Netlify. Set `SITE_URL` in Netlify to override it.
 
 **Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`). Links from social pages can say where the visitor came from, e.g. `/?ref=instagram#contact`; it arrives with the form as `source`.
+
+**Unsubscribe form:** `/unsubscribe/` is linked from the footer of every outreach email. It is hidden from search engines and the site menu. Submissions land in Netlify under Forms > `unsubscribe`, separate from audit requests; mark each one as opted out in the prospect tracker within 10 business days. Keep the page working for at least 30 days after the last outreach email.
 
 **Content Security Policy:** `netlify.toml` allows scripts only from the site itself, so don't add inline `<script>` tags or third-party scripts (analytics, chat widgets) without updating the policy.
 

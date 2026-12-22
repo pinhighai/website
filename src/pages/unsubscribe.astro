@@ -1,0 +1,27 @@
+---
+// Opt-out page linked from the footer of every outreach email. The law allows
+// asking for nothing beyond the email address, on a single page, so keep this
+// form to one field with no login and no script. Netlify Forms stores it under
+// "unsubscribe", apart from audit requests.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Unsubscribe" description="Stop emails from Pinhigh AI." noindex>
+  <section>
+    <div class="wrap section notice">
+      <h1 class="h2">Stop emails from Pinhigh AI</h1>
+      <p class="lead">Enter the address we wrote to and we'll take it off our list within 10 business days. Replying “no thanks” to any of our emails works too.</p>
+      <form class="form form-single" name="unsubscribe" method="POST" action="/unsubscribed/" data-netlify="true" netlify-honeypot="company_website">
+        <input type="hidden" name="form-name" value="unsubscribe" />
+        <p class="hp" aria-hidden="true">
+          <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <div class="field">
+          <label for="u-email">Email address</label>
+          <input id="u-email" type="email" name="email" autocomplete="email" required maxlength="254" />
+        </div>
+        <button type="submit" class="btn btn-primary">Unsubscribe</button>
+        <p class="form-small">We use this address only to make sure we don't email you again.</p>
+      </form>
+    </div>
+  </section>
+</Base>
