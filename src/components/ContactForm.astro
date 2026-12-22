@@ -3,6 +3,7 @@
 // With JavaScript it sends in the background and shows sending, error and
 // field messages; without JavaScript it falls back to a normal form post.
 // Links can preselect the request type: /?interest=website#contact
+// and say where the visitor came from: /?ref=instagram#contact
 import { cta } from '../data/site';
 
 const interests = [
@@ -24,6 +25,7 @@ const notBlank = '.*\\S.*';
   netlify-honeypot="company_website"
 >
   <input type="hidden" name="form-name" value="audit" />
+  <input type="hidden" name="source" value="" />
   <p class="hp" aria-hidden="true">
     <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
   </p>
@@ -93,6 +95,10 @@ const notBlank = '.*\\S.*';
         interest.value = a.dataset.interest!;
       });
     });
+
+    // Which of our own links they followed (?ref=…), sent along with the form only.
+    const ref = new URLSearchParams(location.search).get('ref') ?? '';
+    if (/^[a-z-]{1,40}$/i.test(ref)) form.querySelector<HTMLInputElement>('input[name="source"]')!.value = ref.toLowerCase();
 
     // Our own messages instead of the browser's bubbles.
     form.noValidate = true;
