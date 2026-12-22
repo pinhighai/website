@@ -275,6 +275,7 @@ body.menu-open { overflow: hidden; }
 .field option { color: var(--ivory); background: var(--green); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--brass); outline-offset: 0; border-color: var(--brass); }
 .form .btn { width: 100%; }
+.form-single { width: 100%; max-width: 460px; }
 .form-small { font-size: 13px; color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
