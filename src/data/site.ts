@@ -5,10 +5,10 @@ export const site = {
   legalName: 'Pinhigh AI LLC',
   tagline: 'Intelligence for golf clubs and courses',
   description:
-    "Pinhigh AI connects your tee sheet, POS and member data, automates the work that doesn't need a person, and shows golf clubs the numbers that quietly decide revenue.",
+    "Pinhigh AI finds where golf clubs and courses lose revenue and staff time, then automates the work that doesn't need a person.",
   email: '', // e.g. 'hello@pinhighai.com' once the domain and mailbox exist
   phone: '', // e.g. '(610) 555-0100'
-  location: 'Based in Pennsylvania, serving clubs nationwide.',
+  location: 'Based in Pennsylvania.',
 };
 
 // The main call to action, worded the same everywhere.
@@ -19,8 +19,8 @@ export const cta = {
 
 export const nav = [
   { label: 'Revenue leaks', href: '/#leaks' },
-  { label: 'Platform', href: '/#platform' },
-  { label: 'Club intelligence', href: '/#metrics' },
+  { label: 'Your numbers', href: '/#numbers' },
+  { label: 'How it works', href: '/#how' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'About', href: '/about/' },
 ];

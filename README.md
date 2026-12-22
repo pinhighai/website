@@ -18,9 +18,11 @@ Needs Node 22 or newer.
 | What | File |
 | --- | --- |
 | Company email, phone, nav links, main button label | `src/data/site.ts` |
-| Homepage copy, leaks, metrics, pricing | `src/data/home.ts` |
+| Homepage copy, leaks, calculator starting numbers, pricing, FAQ | `src/data/home.ts` |
 | Founders, bios and headshots | `src/data/team.ts`, photos in `public/team/` |
 | Homepage layout | `src/pages/index.astro` |
+| Hero golf hole drawing | `src/scripts/hole.ts` |
+| Leak calculator | `src/components/Calculator.astro` |
 | About us and mission statement | `src/pages/about.astro` |
 | Audit request form | `src/components/ContactForm.astro` |
 | Colors, fonts, all styling | `src/styles/global.css` |
@@ -28,7 +30,7 @@ Needs Node 22 or newer.
 | Security headers, redirects | `netlify.toml` |
 | Privacy policy, terms of use | `src/pages/privacy.astro`, `src/pages/terms.astro` |
 
-Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#7B5D2B` on ivory, for contrast), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for body text, JetBrains Mono for labels. Fonts are self-hosted through Fontsource (Latin subset only, declared and preloaded in `src/layouts/Base.astro`), so there are no Google Fonts calls.
+Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#7B5D2B` on ivory, for contrast), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for everything else. Fonts are self-hosted through Fontsource (Latin subset only, declared and preloaded in `src/layouts/Base.astro`), so there are no Google Fonts calls.
 
 Pricing shows "Scoped after the audit" until real prices are set. Email and phone are blank in `site.ts` and hidden until filled in.
 

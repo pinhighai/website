@@ -15,6 +15,6 @@ const contact = [site.email, site.phone].filter(Boolean);
       {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>}
     </nav>
-    <div class="mono" style="font-size: 12px">© {year} {site.name} LLC</div>
+    <div>© {year} {site.name} LLC</div>
   </div>
 </footer>

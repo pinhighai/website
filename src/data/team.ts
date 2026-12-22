@@ -24,7 +24,7 @@ export const team = [
     initials: 'LD',
     role: 'Co-founder · Client relationships',
     photo: '',
-    bio: 'Luke is the first call for every club we work with, and makes sure GMs and boards always know where things stand. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
+    bio: 'Luke is the first call for clubs, and makes sure GMs and boards always know where things stand. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
     tags: ['Temple Fox', 'Basketball'],
   },
 ];
