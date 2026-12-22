@@ -1,176 +1,121 @@
 ---
 import Base from '../layouts/Base.astro';
-import Contours from '../components/Contours.astro';
+import Calculator from '../components/Calculator.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site, cta } from '../data/site';
-import { timeByRole } from '../data/mission';
-import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, integrations } from '../data/home';
+import { mission } from '../data/mission';
+import { holes, day, steps, scorecard, pricing, faqs } from '../data/home';
+
+const hoursReturned = scorecard.hours.reduce((sum, h) => sum + h.value, 0);
+const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
 ---
 <Base>
-  <Contours slot="bg" width={1400} height={1000} style="right: -360px; top: -180px" />
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero-inner">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="pill"><b>NEW</b>AI agents for private clubs and public courses</div>
-          <h1 id="hero-h" class="h1">Find the holes in your club's business.<span class="brass"> Then close them.</span></h1>
-          <p class="lead">Pinhigh AI connects your tee sheet, POS and member data, automates the work that doesn't need a person, and shows you the numbers that quietly decide your revenue.</p>
-          <div class="actions">
-            <a href="#contact" class="btn btn-primary" data-interest="audit">{cta.label}</a>
-            <a href="#platform" class="btn btn-ghost">See the platform</a>
-          </div>
+    <div class="course" id="course" aria-hidden="true">
+      <canvas></canvas>
+      <span class="tag" data-bunker="0" hidden>9:42 pm call, sent to voicemail</span>
+      <span class="tag" data-bunker="1" hidden>Tuesday 1:40, unsold</span>
+      <span class="tag" data-bunker="2" hidden>Outing inquiry, day three</span>
+    </div>
+    <div class="wrap hero-copy">
+      <h1 id="hero-h" class="h1">Find the holes in your club's business. Then close them.</h1>
+      <p class="lead">We build AI for golf clubs and courses. It takes on the work that doesn't need a person, and shows you the numbers that quietly decide your revenue.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary" data-interest="audit">{cta.label}</a>
+        <a href="#numbers" class="btn btn-ghost">Run your numbers</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="time" class="band-ivory" aria-labelledby="time-h">
+    <div class="wrap section">
+      <div class="time-head">
+        <h2 id="time-h" class="h2">{mission.heading}</h2>
+        <p class="lead">So we give your team theirs back. AI handles the routine calls, follow-ups and reports, and those hours go where a person makes the difference. Here is how one Tuesday could look.</p>
+      </div>
+      <div class="day" role="table" aria-label="An example Tuesday">
+        <div class="day-row day-cols" role="row">
+          <span role="columnheader"><span class="sr-only">Time</span></span>
+          <span role="columnheader">Pinhigh AI handles</span>
+          <span role="columnheader">Your team is free for</span>
         </div>
-
-        <figure class="dash" aria-label="Sample Club Intelligence dashboard (illustrative numbers)" style="margin: 0">
-          <div class="dash-head">
-            <div class="dash-title"><span class="dot"></span>Club Intelligence · Revenue leaks</div>
-            <div class="dash-tag">SAMPLE CLUB · ILLUSTRATIVE</div>
-          </div>
-          <div class="dash-total">
-            <div class="k">RECOVERABLE REVENUE IDENTIFIED · 12 MO</div>
-            <div class="v">{sampleTotal}</div>
-          </div>
-          <ul class="dash-list">
-            {sampleLeaks.map((l, i) => (
-              <li>
-                <div class="dash-row"><span>{l.label}</span><span class="mono">{l.value}</span></div>
-                <div class="bar-track"><div class="bar-fill" style={`width: ${l.pct}%; animation-delay: ${0.15 + i * 0.12}s`}></div></div>
-              </li>
-            ))}
-          </ul>
-          <div class="dash-foot"><span class="dot"></span>Front Desk Agent booked 2 tee times · 9:42 PM</div>
-        </figure>
-      </div>
-
-      <div class="integrations-row">
-        <div class="integrations-label" id="int-label">Connects to what you already run</div>
-        <ul class="integrations" aria-labelledby="int-label">
-          {integrations.map((x) => <li>{x}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="leaks" class="band-ivory" aria-labelledby="leaks-h">
-    <div class="wrap section scorecard-layout">
-      <div class="scorecard-head">
-        <div class="eyebrow">The front nine of revenue leaks</div>
-        <h2 id="leaks-h" class="h2">Every club loses money in the same nine places.</h2>
-        <p>We think like an owner, not a vendor. The free audit scores your club on each hole and shows you what it's costing.</p>
-        <div><a href="/?interest=audit#contact" data-interest="audit" class="btn btn-primary">{cta.label}</a></div>
-      </div>
-      <div>
-        <div class="scorecard-cols" aria-hidden="true"><span>Hole</span><span>Leak</span><span>Tracked as</span></div>
-        <ol class="scorecard">
-          {holes.map((h) => (
-            <li class="leak">
-              <span class="n"><span class="sr-only">Hole </span>{h.n}</span>
-              <h3>{h.title}</h3>
-              <span class="tracked">{h.metric}</span>
-              <p>{h.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="platform" aria-labelledby="platform-h">
-    <div class="wrap section">
-      <div class="section-head">
-        <div class="eyebrow">The platform</div>
-        <h2 id="platform-h" class="h2">Automate. Measure. Grow.</h2>
-        <p class="lead" style="font-size: 18px">AI agents that take work off your staff, a data layer that finally shows the whole club, and a demand engine that fills the tee sheet and the membership roster.</p>
-      </div>
-      <div class="pillars swipe" tabindex="0" role="region" aria-label="Platform: Automate, Measure, Grow">
-        {platform.map((col) => (
-          <div class="pillar">
-            <div class="pillar-head">
-              <span class="num">{col.num}</span>
-              <h3>{col.name}</h3>
-            </div>
-            <ul>
-              {col.items.map((it) => (
-                <li>
-                  <h4>{it.title}</h4>
-                  <p class="body">{it.body}</p>
-                </li>
-              ))}
-            </ul>
+        {day.map((d) => (
+          <div class="day-row" role="row">
+            <span class="time" role="rowheader">{d.time}</span>
+            <p class="ai" role="cell">{d.ai}</p>
+            <p class="person" role="cell">{d.person}</p>
           </div>
         ))}
       </div>
-      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+      <p class="more-link"><a href="/about/#mission">Read our mission</a></p>
     </div>
   </section>
 
-  <section id="time" class="band-ivory" aria-labelledby="time-home-h">
+  <section id="leaks" aria-labelledby="leaks-h">
     <div class="wrap section">
       <div class="section-head">
-        <div class="eyebrow">Your time back</div>
-        <h2 id="time-home-h" class="h2">Every hour we automate is an hour your team gets back.</h2>
-        <p class="lead" style="font-size: 18px">The best thing AI can do for a club is give its people their time back. The routine calls, follow-ups and reports run on their own, so your staff can put those hours where a person makes the difference. Every monthly scorecard counts the hours returned.</p>
+        <h2 id="leaks-h" class="h2">Nine holes where clubs lose money.</h2>
+        <p class="lead">The free audit scores your club on each one. Then you choose which to fix, starting with whatever is costing you most.</p>
       </div>
-      <ul class="roles roles-cards">
-        {timeByRole.slice(0, 3).map((r) => (
+      <ol class="holes">
+        {holes.map((h, i) => (
           <li>
-            <h3>{r.role}</h3>
-            <p class="less"><span class="tag">Less</span>{r.less}</p>
-            <p class="more"><span class="tag">More</span>{r.more}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="time-link"><a href="/about/#mission">Read our mission</a></p>
-    </div>
-  </section>
-
-  <section id="metrics" class="band-deep" aria-labelledby="metrics-h">
-    <div class="wrap section">
-      <div class="section-head">
-        <div class="eyebrow">Club intelligence</div>
-        <h2 id="metrics-h" class="h2">The numbers your software never showed you.</h2>
-      </div>
-      <ul class="kpis swipe" tabindex="0" aria-label="Club intelligence metrics">
-        {metrics.map((m) => (
-          <li class="kpi">
-            <div class="code">{m.code}</div>
-            <h3>{m.name}</h3>
-            <p class="body">{m.body}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="process-h">
-    <div class="wrap section">
-      <div class="section-head">
-        <div class="eyebrow">How we work</div>
-        <h2 id="process-h" class="h2">Live in weeks. No rip‑and‑replace.</h2>
-      </div>
-      <ol class="timeline">
-        {steps.map((s, i) => (
-          <li>
-            <span class="dotnum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="code">{s.code.split('/')[1].trim()}</span>
-            <h3 class="h3">{s.title}</h3>
-            <p class="body">{s.body}</p>
+            <span class="n"><span class="sr-only">Hole </span>{i + 1}</span>
+            <div class="leak"><h3>{h.title}</h3><p>{h.body}</p></div>
+            <div class="fix"><h4>{h.fix}</h4><p>{h.how}</p></div>
+            <p class="metric"><span>We track</span> {h.metric}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section id="pricing" aria-labelledby="pricing-h">
-    <div class="wrap section" style="padding-top: 0">
+  <section id="numbers" class="band-deep" aria-labelledby="numbers-h">
+    <div class="wrap section">
       <div class="section-head">
-        <div class="eyebrow">Pricing</div>
-        <h2 id="pricing-h" class="h2">Start free. Pay for what moves the needle.</h2>
+        <h2 id="numbers-h" class="h2">What is it costing you?</h2>
+        <p class="lead">Put in rough numbers for your club. The math updates as you type and stays in your browser.</p>
+      </div>
+      <Calculator />
+    </div>
+  </section>
+
+  <section id="how" class="band-ivory" aria-labelledby="how-h">
+    <div class="wrap section how">
+      <div>
+        <h2 id="how-h" class="h2">Keep your software. Add the help.</h2>
+        <ol class="steps">
+          {steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
+        </ol>
+      </div>
+      <figure class="report" aria-labelledby="report-cap">
+        <div class="report-page">
+          <p class="report-title">Monthly scorecard</p>
+          <p class="report-big"><strong>{hoursReturned}</strong> hours returned to your team</p>
+          <ul class="report-bars">
+            {scorecard.hours.map((h) => (
+              <li><span>{h.label}</span><span class="v">{h.value}</span><i style={`width: ${(h.value / mostHours) * 100}%`}></i></li>
+            ))}
+          </ul>
+          <table>
+            <thead><tr><th scope="col">Your numbers</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+            <tbody>{scorecard.numbers.map((n) => <tr><th scope="row">{n.label}</th><td>{n.before}</td><td>{n.after}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <figcaption id="report-cap">A sample of the scorecard you'd get each month. The figures are made up to show the layout, not client results.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap section">
+      <div class="section-head">
+        <h2 id="pricing-h" class="h2">Start with a free audit.</h2>
+        <p class="lead">Everything after it is priced for your club, based on your systems, what you turn on and the revenue we think you can recover.</p>
       </div>
       <div class="pricing">
         <div class="audit-offer">
-          <div class="label">{pricing.audit.label}</div>
+          <h3>{pricing.audit.label}</h3>
           <div class="amount">{pricing.audit.price}</div>
           <p>{pricing.audit.body}</p>
           <ul>{pricing.audit.includes.map((x) => <li>{x}</li>)}</ul>
@@ -178,30 +123,42 @@ import { sampleLeaks, sampleTotal, holes, platform, metrics, steps, pricing, int
         </div>
         <ul class="engagements">
           {pricing.engagements.map((e) => (
-            <li class="engagement">
-              <div class="txt">
-                <span class="scope">Scoped after the audit</span>
+            <li>
+              <div>
                 <h3>{e.title}</h3>
-                <p class="body">{e.body}</p>
+                <p>{e.body}</p>
+                <p class="scope">Scoped after the audit</p>
               </div>
               <a href={`/?interest=${e.interest}#contact`} data-interest={e.interest} class="btn btn-ghost btn-sm">{e.cta}</a>
             </li>
           ))}
         </ul>
       </div>
-      <p class="price-note">Every engagement is priced after the free audit, based on your systems, the agents you turn on and the revenue we can recover.</p>
     </div>
   </section>
 
-  <section id="contact" class="band-deep relative" aria-labelledby="contact-h" style="border-bottom: 0">
-    <Contours width={1000} height={700} rings={5} style="left: -300px; bottom: -320px" />
+  <section class="faq-band" aria-labelledby="faq-h">
+    <div class="wrap section faq">
+      <h2 id="faq-h" class="h2">Questions owners and GMs ask</h2>
+      <div>
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band-deep" aria-labelledby="contact-h">
     <div class="wrap section contact-grid">
       <div class="contact-copy">
         <h2 id="contact-h" class="h2">See what your club is leaving on the course.</h2>
-        <p class="lead" style="font-size: 18px">Book a free revenue leak audit. You keep the scorecard whether you work with us or not.</p>
-        <p class="body" style="color: var(--muted)">Built by golfers who build AI for a living. {site.location}</p>
+        <p class="lead">Book a free revenue leak audit. You keep the scorecard whether you work with us or not.</p>
+        <p class="lead">Built by golfers who build AI. {site.location}</p>
       </div>
       <ContactForm />
     </div>
   </section>
 </Base>
+<script>
+  import { drawHole } from '../scripts/hole';
+  const course = document.getElementById('course');
+  if (course) drawHole(course);
+</script>
