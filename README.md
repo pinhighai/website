@@ -38,7 +38,7 @@ Pricing shows "Scoped after the audit" until real prices are set. Email and phon
 
 **Site address:** canonical links, share tags and the sitemap use Netlify's `URL` build variable, which is the site's primary domain. It's `pinhighai.netlify.app` today and switches to `pinhighai.com` automatically once that domain is set as primary in Netlify. Set `SITE_URL` in Netlify to override it.
 
-**Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`).
+**Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`). Links from social pages can say where the visitor came from, e.g. `/?ref=instagram#contact`; it arrives with the form as `source`.
 
 **Content Security Policy:** `netlify.toml` allows scripts only from the site itself, so don't add inline `<script>` tags or third-party scripts (analytics, chat widgets) without updating the policy.
 
