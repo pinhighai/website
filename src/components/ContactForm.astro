@@ -4,8 +4,6 @@
 // field messages; without JavaScript it falls back to a normal form post.
 // Links can preselect the request type: /?interest=website#contact
 // and say where the visitor came from: /?ref=instagram#contact
-import { cta } from '../data/site';
-
 const interests = [
   { value: 'audit', label: 'A free revenue audit' },
   { value: 'public', label: 'AI for a public or daily-fee course' },
@@ -71,7 +69,7 @@ const notBlank = '.*\\S.*';
 
   <div class="form-alert" id="form-alert" role="alert" hidden></div>
   <button type="submit" class="btn btn-primary">
-    <span class="when-idle">{cta.label}</span><span class="when-busy">Sending…</span>
+    <span class="when-idle">Send my request</span><span class="when-busy">Sending…</span>
   </button>
   <p class="form-small">We reply within one business day and use your details only to answer you. No spam, ever. See our <a href="/privacy/">privacy policy</a>.</p>
 </form>
@@ -117,7 +115,9 @@ const notBlank = '.*\\S.*';
       const msg = messageFor(el);
       const box = document.getElementById(el.getAttribute('aria-describedby') ?? '');
       if (box) box.textContent = msg;
-      el.toggleAttribute('aria-invalid', !!msg);
+      // Screen readers ignore an empty aria-invalid, so spell out "true".
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
       return !msg;
     };
     fields.forEach((el) => {
@@ -132,6 +132,11 @@ const notBlank = '.*\\S.*';
       form.classList.toggle('is-busy', busy);
     };
 
+    // Coming back with the Back button can restore the page mid-send.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) setBusy(false);
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (form.classList.contains('is-busy')) return;
@@ -142,12 +147,16 @@ const notBlank = '.*\\S.*';
         return;
       }
       setBusy(true);
+      // Give up after 20 seconds so a dead connection doesn't say "Sending…" forever.
+      const giveUp = new AbortController();
+      const timer = setTimeout(() => giveUp.abort(), 20_000);
       try {
         const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body,
+          signal: giveUp.signal,
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         location.assign(form.getAttribute('action') ?? '/thanks/');
@@ -156,6 +165,8 @@ const notBlank = '.*\\S.*';
         alertBox.textContent = "Sorry, that didn't go through. Your details are still here, so please try again in a moment.";
         alertBox.hidden = false;
         button.focus();
+      } finally {
+        clearTimeout(timer);
       }
     });
   }
