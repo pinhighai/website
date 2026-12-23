@@ -92,6 +92,11 @@ const start = total(c.types[0]);
     };
 
     calc.addEventListener('input', update);
+    // Once they leave a field, show the number the math actually used.
+    calc.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.type === 'number' && el.value && Number(el.value) !== read(el)) el.value = String(read(el));
+    });
     calc.addEventListener('submit', (e) => e.preventDefault());
     $('calc-send').addEventListener('click', () => {
       const message = $<HTMLTextAreaElement>('f-message');
@@ -100,6 +105,7 @@ const start = total(c.types[0]);
       const own = message.value.replace(/^From the calculator.*$/m, '').trim();
       message.value = own ? `${own}\n${summary}` : summary;
       if (!facility.value) facility.selectedIndex = summary.includes('private') ? 1 : 2;
+      facility.dispatchEvent(new Event('change')); // clears an earlier "please choose" message
       $<HTMLSelectElement>('f-interest').value = 'audit';
     });
     update();
