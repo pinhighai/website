@@ -5,7 +5,7 @@ export const site = {
   legalName: 'Pinhigh AI LLC',
   tagline: 'Intelligence for golf clubs and courses',
   description:
-    "Pinhigh AI finds where golf clubs and courses lose revenue and staff time, then automates the work that doesn't need a person.",
+    "Pinhigh AI finds where golf clubs and courses lose revenue and staff time, and builds AI to take on the work that doesn't need a person.",
   email: '', // e.g. 'hello@pinhighai.com' once the domain and mailbox exist
   phone: '', // e.g. '(610) 555-0100'
   location: 'Based in Pennsylvania.',

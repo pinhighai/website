@@ -2,26 +2,26 @@
 
 export const mission = {
   statement:
-    "Our mission is to give the people who run golf clubs their time back. We hand the work that doesn't need a person to AI, so every hour we save can go where a person makes the difference: members, golfers, staff and the future of the club.",
+    "Our mission is to give the people who run golf clubs their time back. We build AI to take on the work that doesn't need a person, so every hour it saves can go where a person makes the difference: members, golfers, staff and the future of the club.",
   heading: "Time is the one thing a club can't buy more of.",
   paragraphs: [
     "Clubs are full of good people buried in work a machine could do. The same five questions on the pro shop phone. Outing deposits chased one email at a time. A board report rebuilt by hand every month. None of it is why anyone got into the golf business.",
-    "Each of those hours is an hour not spent with a member, on the first tee or on the decisions that grow the club. We take that work off your team's plate and hand the time back, and you decide where it goes.",
+    "Each of those hours is an hour not spent with a member, on the first tee or on the decisions that grow the club. We're building tools to take that work off your team's plate and hand the time back, and you'll decide where it goes.",
   ],
 };
 
 export const timeSteps = [
   {
     title: 'Hand it off',
-    body: "Calls, tee time changes, outing inquiries, follow-ups, newsletters and month-end reports run on their own, around the clock, in your club's voice and with your staff in the loop.",
+    body: "Calls, tee time changes, outing inquiries, follow-ups, newsletters and month-end reports will be handled around the clock, in your club's voice and with your staff in the loop.",
   },
   {
     title: 'Count every hour',
-    body: 'Every agent logs the work it handles. Your monthly scorecard shows the hours returned to your team next to the revenue recovered, so time saved is a number, not a promise.',
+    body: 'Every tool will log the work it handles. Your monthly scorecard will show the hours returned to your team next to the revenue recovered, so time saved is a number, not a promise.',
   },
   {
     title: 'Put it to work',
-    body: 'Saved time only matters if it goes somewhere better. Your team spends it where a person counts: with members, on the course and on the projects that kept getting pushed to next season.',
+    body: 'Saved time only matters if it goes somewhere better. Your team will spend it where a person counts: with members, on the course and on the projects that kept getting pushed to next season.',
   },
 ];
 

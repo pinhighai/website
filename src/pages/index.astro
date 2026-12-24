@@ -19,7 +19,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     </div>
     <div class="wrap hero-copy">
       <h1 id="hero-h" class="h1">Find the holes in your club's business. Then close them.</h1>
-      <p class="lead">We build AI for golf clubs and courses. It takes on the work that doesn't need a person, and shows you the numbers that quietly decide your revenue.</p>
+      <p class="lead">We build AI for golf clubs and courses, designed to take on the work that doesn't need a person and show you the numbers that quietly decide your revenue.</p>
       <div class="actions">
         <a href="#contact" class="btn btn-primary" data-interest="audit">{cta.label}</a>
         <a href="#numbers" class="btn btn-ghost">Run your numbers</a>
@@ -31,13 +31,13 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section">
       <div class="time-head">
         <h2 id="time-h" class="h2">{mission.heading}</h2>
-        <p class="lead">So we give your team theirs back. AI handles the routine calls, follow-ups and reports, and those hours go where a person makes the difference. Here is how one Tuesday could look.</p>
+        <p class="lead">So we want to give your team theirs back. The tools we're building will handle routine calls, follow-ups and reports, and those hours can go where a person makes the difference. Here is how a future Tuesday could look.</p>
       </div>
       <div class="day" role="table" aria-label="An example Tuesday">
         <div class="day-row day-cols" role="row">
           <span role="columnheader"><span class="sr-only">Time</span></span>
-          <span role="columnheader">Pinhigh AI handles</span>
-          <span role="columnheader">Your team is free for</span>
+          <span role="columnheader">What AI would handle</span>
+          <span role="columnheader">Where your people could be</span>
         </div>
         {day.map((d) => (
           <div class="day-row" role="row">
@@ -55,7 +55,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section">
       <div class="section-head">
         <h2 id="leaks-h" class="h2">Nine holes where clubs lose money.</h2>
-        <p class="lead">The free audit scores your club on each one. Then you choose which to fix, starting with whatever is costing you most.</p>
+        <p class="lead">The free audit scores your club on each one. Then you choose which to fix, starting with whatever is costing you most. Website rebuilds are available now. The AI tools are in development, and we'll give you a target date for any you want.</p>
       </div>
       <ol class="holes">
         {holes.map((h, i) => (
@@ -63,7 +63,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
             <span class="n"><span class="sr-only">Hole </span>{i + 1}</span>
             <div class="leak"><h3>{h.title}</h3><p>{h.body}</p></div>
             <div class="fix"><h4>{h.fix}</h4><p>{h.how}</p></div>
-            <p class="metric"><span>We track</span> {h.metric}</p>
+            <p class="metric"><span>The number to watch</span> {h.metric}</p>
           </li>
         ))}
       </ol>
@@ -102,7 +102,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
             <tbody>{scorecard.numbers.map((n) => <tr><th scope="row">{n.label}</th><td>{n.before}</td><td>{n.after}</td></tr>)}</tbody>
           </table>
         </div>
-        <figcaption id="report-cap">A sample of the scorecard you'd get each month. The figures are made up to show the layout, not client results.</figcaption>
+        <figcaption id="report-cap">A sample of the monthly scorecard we're building. The figures are made up to show the layout, not client results.</figcaption>
       </figure>
     </div>
   </section>
@@ -111,7 +111,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section">
       <div class="section-head">
         <h2 id="pricing-h" class="h2">Start with a free audit.</h2>
-        <p class="lead">Everything after it is priced for your club, based on your systems, what you turn on and the revenue we think you can recover.</p>
+        <p class="lead">Everything after it is priced for your club, based on your systems, what you choose and the revenue we think you can recover.</p>
       </div>
       <div class="pricing">
         <div class="audit-offer">
