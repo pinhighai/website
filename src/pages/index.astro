@@ -4,6 +4,7 @@ import Calculator from '../components/Calculator.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Founder from '../components/Founder.astro';
 import Hole from '../components/Hole.astro';
+import OutingDemo from '../components/OutingDemo.astro';
 import { site, cta } from '../data/site';
 import { team } from '../data/team';
 import { sample } from '../data/sampleAudit';
@@ -78,7 +79,7 @@ const preview = sample.checks.slice(0, 5);
         <p class="lead">A golfer can run into the first three from outside, so the free audit covers them. The other six only show up in a club's own records.</p>
       </div>
       <ol class="holes">
-        {holes.map((h, i) => <Hole hole={h} n={i + 1} />)}
+        {holes.map((h, i) => <Hole hole={h} n={i + 1}>{h.title.startsWith('Outing') && <OutingDemo />}</Hole>)}
       </ol>
       <details class="more-holes">
         <summary><span><b>Six more, from your own records</b> <span class="which">{recordHoles.map((h) => h.title).join(' · ')}</span></span></summary>

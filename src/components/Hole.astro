@@ -8,4 +8,5 @@ const { hole: h, n } = Astro.props;
   <div class="leak"><h3>{h.title}</h3><p>{h.body}</p></div>
   <div class="fix"><h4>{h.fix} <span class:list={['status', { ready: h.ready }]}>{h.ready ? 'Available now' : 'In development'}</span></h4><p>{h.how}</p></div>
   <p class="metric"><span>The number to watch</span> {h.metric}</p>
+  <slot />
 </li>
