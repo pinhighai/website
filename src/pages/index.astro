@@ -108,6 +108,27 @@ const preview = sample.checks.slice(0, 5);
         <ol class="holes" start={holes.length + 1}>
           {recordHoles.map((h, i) => (
             <Hole hole={h} n={holes.length + i + 1}>
+              {h.fix === 'Tee Sheet Growth Engine' && (
+                <SampleVideo name="tee-sheet" label="Sample video of the Tee Sheet Growth Engine tool" tall={[540, 860]}>
+                  <h4>See a quiet afternoon get an offer</h4>
+                  <p>In 20 seconds: open Tuesday times are found in the club's own tee sheet report, an offer is drafted for staff to approve, and it goes only to golfers who agreed to get offers.</p>
+                  <p class="demo-note">This is a sample of what we're building. The club, the golfers and the tee times are made up, and the tool isn't live at a club yet.</p>
+                </SampleVideo>
+              )}
+              {h.fix === 'Member Insights' && (
+                <SampleVideo name="insights" label="Sample video of the Member Insights tool" tall={[540, 860]}>
+                  <h4>See who is slipping, and why</h4>
+                  <p>In 20 seconds: one of three members is flagged, the reasons are fewer rounds and less dining in the club's own reports, and staff make the call and log it.</p>
+                  <p class="demo-note">This is a sample of what we're building. The club and the members are made up, and the tool isn't live at a club yet.</p>
+                </SampleVideo>
+              )}
+              {h.fix === 'Club Intelligence' && (
+                <SampleVideo name="intelligence" label="Sample video of the Club Intelligence tool" tall={[540, 860]}>
+                  <h4>See four reports become one</h4>
+                  <p>In 20 seconds: tee sheet, sales, dining and inquiry reports come together, and a member who is behind on their dining minimum shows up while there's still time for staff to follow up.</p>
+                  <p class="demo-note">This is a sample of what we're building. The club and the members are made up, and the tool isn't live at a club yet.</p>
+                </SampleVideo>
+              )}
               {h.fix === 'Membership Pipeline' && (
                 <SampleVideo name="membership" label="Sample video of the Membership Pipeline tool" tall={[540, 860]}>
                   <h4>See inquiries kept in one place</h4>
