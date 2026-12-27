@@ -108,6 +108,13 @@ const preview = sample.checks.slice(0, 5);
         <ol class="holes" start={holes.length + 1}>
           {recordHoles.map((h, i) => (
             <Hole hole={h} n={holes.length + i + 1}>
+              {h.fix === 'Membership Pipeline' && (
+                <SampleVideo name="membership" label="Sample video of the Membership Pipeline tool" tall={[540, 860]}>
+                  <h4>See inquiries kept in one place</h4>
+                  <p>In 20 seconds: three membership inquiries land on one board, one moves to a booked tour that staff host, and three follow-ups are scheduled. After the last one, staff decide what comes next.</p>
+                  <p class="demo-note">This is a sample of what we're building. The club and the people are made up, and the tool isn't live at a club yet.</p>
+                </SampleVideo>
+              )}
               {h.fix === 'Club AI Office' && (
                 <SampleVideo name="ai-office" label="Sample video of the Club AI Office tool" tall={[540, 860]}>
                   <h4>See the office work, drafted</h4>
