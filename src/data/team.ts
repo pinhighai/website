@@ -8,7 +8,7 @@ export const team = [
     initials: 'KD',
     role: 'Co-founder · Operations',
     photo: '',
-    bio: 'Kyle runs the business side of Pinhigh AI, from operations and finance to making sure every engagement pays for itself. He studied at the Fox School of Business at Temple University and has two holes-in-one to his name.',
+    bio: 'Kyle runs operations and finance at Pinhigh AI. He studied at the Fox School of Business at Temple University and has two holes-in-one to his name.',
     tags: ['Two holes-in-one', 'Temple Fox', 'Lacrosse men’s league', 'Snowboarder'],
   },
   {
@@ -24,7 +24,7 @@ export const team = [
     initials: 'LD',
     role: 'Co-founder · Client relationships',
     photo: '',
-    bio: 'Luke is the first call for clubs, and makes sure GMs and boards always know where things stand. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
+    bio: 'Luke is the first call for clubs, and keeps GMs and boards up to date. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
     tags: ['Temple Fox', 'Basketball'],
   },
 ];

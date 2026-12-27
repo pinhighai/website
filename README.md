@@ -18,7 +18,7 @@ Needs Node 22 or newer.
 | What | File |
 | --- | --- |
 | Company email, phone, nav links, main button label | `src/data/site.ts` |
-| Homepage copy, leaks, calculator starting numbers, pricing, FAQ | `src/data/home.ts` |
+| Homepage copy, leaks, calculator examples, pricing, FAQ | `src/data/home.ts` |
 | Founders, bios and headshots | `src/data/team.ts`, photos in `public/team/` |
 | Homepage layout | `src/pages/index.astro` |
 | Hero golf hole drawing | `src/scripts/hole.ts` |

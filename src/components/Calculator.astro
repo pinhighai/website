@@ -2,10 +2,7 @@
 // Leak calculator: the visitor's own numbers, with the arithmetic on show.
 // Nothing typed here leaves the browser unless they choose to add it to the form.
 import { calculator as c } from '../data/home';
-const total = (t: (typeof c.types)[number]) =>
-  t.rows.reduce((sum, r) => sum + r.count * r.value * (r.perSeason ? c.weeks : 1), 0);
-const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
-const start = total(c.types[0]);
+// The boxes start empty, so every dollar shown comes from the visitor's own numbers.
 ---
 <form class="calc" id="calc" data-form autocomplete="off">
   <div class="calc-in">
@@ -20,9 +17,9 @@ const start = total(c.types[0]);
         {t.rows.map((r) => (
           <fieldset class="calc-row" data-row data-season={r.perSeason ? '' : undefined}>
             <legend>{r.title}</legend>
-            <label>{r.countLabel}<input type="number" inputmode="numeric" min="0" max="100000" step="any" value={r.count} data-count id={`calc-${t.id}-${r.id}-count`} /></label>
-            <label>{r.valueLabel}<span class="money"><input type="number" inputmode="decimal" min="0" max="1000000" step="any" value={r.value} data-value id={`calc-${t.id}-${r.id}-value`} /></span></label>
-            <output data-sum aria-label={`${r.title}, a year`}>{usd(r.count * r.value * (r.perSeason ? c.weeks : 1))}</output>
+            <label>{r.countLabel}<input type="number" inputmode="numeric" min="0" max="100000" step="any" placeholder={`e.g. ${r.count}`} data-count id={`calc-${t.id}-${r.id}-count`} /></label>
+            <label>{r.valueLabel}<span class="money"><input type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder={`e.g. ${r.value}`} data-value id={`calc-${t.id}-${r.id}-value`} /></span></label>
+            <output data-sum aria-label={`${r.title}, a year`}>$0</output>
           </fieldset>
         ))}
         {t.rows.some((r) => r.perSeason) && (
@@ -33,13 +30,13 @@ const start = total(c.types[0]);
   </div>
   <div class="calc-out">
     <div>
-      <p class="k">Slipping away each year</p>
-      <p class="total" id="calc-total">{usd(start)}</p>
+      <p class="k">Value of what went unsold</p>
+      <p class="won"><strong id="calc-total">$0</strong> a year</p>
     </div>
     <div class="calc-slider">
       <label for="calc-recover">If you won back <strong id="calc-pct">{c.recover}%</strong> of it</label>
       <input type="range" id="calc-recover" min="5" max="50" step="5" value={c.recover} />
-      <p class="won"><strong id="calc-won">{usd((start * c.recover) / 100)}</strong> a year</p>
+      <p class="won"><strong class="total" id="calc-won">$0</strong> a year</p>
     </div>
     <div class="calc-slider">
       <label for="calc-hours">And handed off <strong id="calc-hrs">{c.hours} hours</strong> of routine work a week</label>
@@ -50,7 +47,7 @@ const start = total(c.types[0]);
     <p class="sr-only" aria-live="polite" id="calc-live"></p>
   </div>
 </form>
-<p class="calc-note">Starting figures are examples, so put in your own. This is simple arithmetic, not a forecast or a promise. The free audit works out which part is realistic for your club.</p>
+<p class="calc-note">This is simple arithmetic on your numbers, not a forecast or a promise. No club wins back all of it. We can talk through what's realistic for yours on the audit call.</p>
 
 <script>
   const calc = document.getElementById('calc') as HTMLFormElement | null;
@@ -62,6 +59,7 @@ const start = total(c.types[0]);
       el ? Math.min(Number(el.max) || Infinity, Math.max(0, Number(el.value) || 0)) : 0;
     let summary = '';
     let announce = 0;
+    let hoursMoved = false;
 
     const update = () => {
       const type = calc.querySelector<HTMLInputElement>('[name="calc-type"]:checked')!.value;
@@ -84,14 +82,19 @@ const start = total(c.types[0]);
       $('calc-hrs').textContent = `${hours} hours`;
       $('calc-year').textContent = `${(hours * 52).toLocaleString('en-US')} hours`;
       const label = type === 'private' ? 'private club' : 'public course';
-      summary = `From the calculator (${label}): about ${usd(total)} a year slipping away and ${hours} hours a week of routine work.`;
+      // Leave out anything they never entered, so a request can't say "$0" or an hour count they didn't pick.
+      const parts = [total > 0 && `about ${usd(total)} a year unsold`, hoursMoved && `${hours} hours a week of routine work`].filter(Boolean);
+      summary = parts.length ? `From the calculator (${label}): ${parts.join(' and ')}.` : '';
       clearTimeout(announce);
       announce = window.setTimeout(() => {
-        $('calc-live').textContent = `${usd(total)} slipping away each year. ${pct} percent back is ${usd((total * pct) / 100)}.`;
+        $('calc-live').textContent = `${usd(total)} unsold each year. ${pct} percent back is ${usd((total * pct) / 100)}.`;
       }, 900);
     };
 
-    calc.addEventListener('input', update);
+    calc.addEventListener('input', (e) => {
+      if ((e.target as HTMLElement).id === 'calc-hours') hoursMoved = true;
+      update();
+    });
     // Once they leave a field, show the number the math actually used.
     calc.addEventListener('change', (e) => {
       const el = e.target as HTMLInputElement;
@@ -103,8 +106,8 @@ const start = total(c.types[0]);
       const facility = $<HTMLSelectElement>('f-facility');
       // Replace an earlier calculator line but keep anything they wrote.
       const own = message.value.replace(/^From the calculator.*$/m, '').trim();
-      message.value = own ? `${own}\n${summary}` : summary;
-      if (!facility.value) facility.selectedIndex = summary.includes('private') ? 1 : 2;
+      message.value = [own, summary].filter(Boolean).join('\n');
+      if (!facility.value) facility.selectedIndex = calc.querySelector<HTMLInputElement>('[name="calc-type"]:checked')!.value === 'private' ? 1 : 2;
       facility.dispatchEvent(new Event('change')); // clears an earlier "please choose" message
       $<HTMLSelectElement>('f-interest').value = 'audit';
     });

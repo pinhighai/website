@@ -162,6 +162,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .day .time { font-family: var(--font-head); font-weight: 600; font-size: 19px; color: var(--brass-dark); font-variant-numeric: tabular-nums; }
 .day .ai { font-size: 18px; font-weight: 500; line-height: 1.45; }
 .day .person { color: var(--ink-muted); }
+.day .meanwhile { display: none; font-weight: 600; }
 
 /* Nine holes */
 .holes li { display: grid; grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 1fr) 190px; gap: 8px 36px; padding: 30px 0; border-top: 1px solid var(--line-2); }
@@ -200,6 +201,8 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .calc-slider { border-top: 1px solid var(--ivory-line); padding-top: 20px; }
 .calc-slider input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--brass-dark); color-scheme: light; cursor: pointer; }
 .won strong { font-family: var(--font-head); font-size: 25px; letter-spacing: -.02em; }
+.won .total { font-size: clamp(44px, 5.4vw, 70px); letter-spacing: -.045em; }
+.calc-in input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
 .calc-note { margin-top: 18px; max-width: 760px; font-size: 15px; color: var(--muted); }
 
 /* How it works + sample scorecard */
@@ -219,12 +222,9 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .report-bars li { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .report-bars .v { font-weight: 600; }
 .report-bars i { grid-column: 1 / 3; height: 8px; border-radius: 2px; background: var(--brass); }
-.report table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 16px; }
-.report th, .report td { text-align: left; font-weight: 400; padding: 11px 0; border-top: 1px solid var(--line-2); }
-.report td, .report thead th + th { text-align: right; white-space: nowrap; padding-left: 14px; }
-.report thead th { font-size: 14px; color: var(--muted); border: 0; }
-.report td:nth-child(2) { color: var(--muted); }
-.report td:last-child { font-weight: 600; }
+.report-also { margin: 28px 0 8px; font-size: 14px; color: var(--muted); }
+.report-list { font-size: 16px; }
+.report-list li { padding: 11px 0; border-top: 1px solid var(--line-2); }
 .report figcaption { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 
 /* Pricing */
@@ -239,7 +239,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .engagements li:first-child { border-top: 0; padding-top: 8px; }
 .engagements h3 { margin-bottom: 6px; }
 .engagements p { font-size: 16px; color: var(--sage); }
-.engagements .scope { margin-top: 8px; font-size: 15px; color: var(--brass); }
 
 /* FAQ */
 .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; padding-top: 0; }
@@ -352,6 +351,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .day .time { font-size: 16px; line-height: 1.6; }
   .day .ai { font-size: 17px; }
   .day .person { grid-column: 2; }
+  .day .meanwhile { display: inline; }
   .holes li { grid-template-columns: 38px minmax(0, 1fr); gap: 12px 10px; padding: 26px 0; }
   .holes .n { font-size: 32px; }
   .holes li > :not(.n) { grid-column: 2; }

@@ -13,7 +13,7 @@ export const mission = {
 export const timeSteps = [
   {
     title: 'Hand it off',
-    body: "Calls, tee time changes, outing inquiries, follow-ups, newsletters and month-end reports will be handled around the clock, in your club's voice and with your staff in the loop.",
+    body: "Missed calls, outing inquiries, follow-ups, newsletters and month-end reports will get a first pass day and night, in your club's voice, with your staff approving what matters.",
   },
   {
     title: 'Count every hour',
@@ -34,12 +34,12 @@ export const timeByRole = [
   },
   {
     role: 'Head golf professional',
-    less: 'Answering the shop phone and shuffling tee times.',
+    less: 'Returning missed calls and answering the same five questions.',
     more: 'Lessons, junior programs and being on the first tee.',
   },
   {
     role: 'Events and outings',
-    less: 'Chasing inquiries, deposits and headcounts.',
+    less: 'Writing quotes and chasing inquiries.',
     more: 'Selling and running the events people talk about.',
   },
   {
@@ -50,6 +50,6 @@ export const timeByRole = [
   {
     role: 'Owners and boards',
     less: 'Waiting for month-end to find out what happened.',
-    more: 'Live numbers and time to act on them.',
+    more: 'One clear view built from the reports the club already has, and time to act on it.',
   },
 ];
