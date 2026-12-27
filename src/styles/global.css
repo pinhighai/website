@@ -339,9 +339,10 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .team h3 { font-size: 25px; }
 .story .prose { align-content: start; }
 .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.story-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 28px; }
-.story-photos img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.story-photos figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--sage); }
+.story-photo { margin: 28px 0 0; }
+.win { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-2); font-size: 16px; color: var(--sage); }
+.story-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.story-photo figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--sage); }
 .team .role { color: var(--brass); margin: 2px 0 12px; }
 .team p { font-size: 16px; color: var(--sage); }
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 44px; }
@@ -401,7 +402,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 }
 @media (min-width: 641px) and (max-width: 860px) {
   .story { grid-template-columns: minmax(0, 1fr); }
-  .story-photos { max-width: 600px; }
+  .story-photo { max-width: 600px; }
 }
 @media (max-width: 640px) {
   :root { --pad: 20px; }
