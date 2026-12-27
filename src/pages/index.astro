@@ -71,7 +71,7 @@ const preview = sample.checks.slice(0, 5);
       </ul>
       <SampleVideo name="overview" label="Sample video of the AI tools" tall={[540, 840]}>
         <h4>See the AI tools in 40 seconds</h4>
-        <p>One made-up day at a club: an outing quote, golfer questions, open tee times, membership inquiries, a member who has stopped coming, an invoice that doesn't match and the day's numbers. Your staff make the decisions.</p>
+        <p>One made-up day at a club: an outing quote, golfer questions, open tee times, membership inquiries, a member who has stopped coming, an invoice that doesn't add up and the day's numbers. Your staff make the decisions.</p>
         <p class="demo-note">The club and every number are samples. These tools are in development and not live at a club yet.</p>
       </SampleVideo>
     </div>
@@ -93,6 +93,13 @@ const preview = sample.checks.slice(0, 5);
                 <p class="demo-note">This is a sample of what we're building. The club, the customer and every number are made up, and the tool isn't live at a club yet.</p>
               </SampleVideo>
             )}
+            {h.fix === 'Front Desk Agent' && (
+              <SampleVideo name="front-desk" label="Sample video of the Front Desk Agent tool" tall={[540, 860]}>
+                <h4>See the golf shop get some help</h4>
+                <p>In 20 seconds: a golfer's question gets an answer on the club's website, a Saturday tee time request is passed to staff, and everyone waiting lands on one call-back list.</p>
+                <p class="demo-note">This is a sample of what we're building. The club, the people and the messages are made up, and the tool isn't live at a club yet.</p>
+              </SampleVideo>
+            )}
           </Hole>
         ))}
       </ol>
@@ -104,7 +111,7 @@ const preview = sample.checks.slice(0, 5);
               {h.fix === 'Club AI Office' && (
                 <SampleVideo name="ai-office" label="Sample video of the Club AI Office tool" tall={[540, 860]}>
                   <h4>See the office work, drafted</h4>
-                  <p>In 20 seconds: staff type two facts and get a member notice to review, an invoice that doesn't match the delivery is flagged before it's paid, and the board packet is drafted. Staff approve all of it.</p>
+                  <p>In 20 seconds: staff type two facts and get a member notice to review, an invoice whose lines don't add up to its total is flagged before it's paid, and the board packet is drafted. Staff approve all of it.</p>
                   <p class="demo-note">This is a sample of what we're building. The club and everything shown are made up, and the tool isn't live at a club yet.</p>
                 </SampleVideo>
               )}
