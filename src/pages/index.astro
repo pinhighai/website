@@ -4,7 +4,7 @@ import Calculator from '../components/Calculator.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Founder from '../components/Founder.astro';
 import Hole from '../components/Hole.astro';
-import OutingDemo from '../components/OutingDemo.astro';
+import SampleVideo from '../components/SampleVideo.astro';
 import { site, cta } from '../data/site';
 import { team } from '../data/team';
 import { sample } from '../data/sampleAudit';
@@ -69,6 +69,11 @@ const preview = sample.checks.slice(0, 5);
           </li>
         ))}
       </ul>
+      <SampleVideo name="overview" label="Sample video of the AI tools" tall={[540, 840]}>
+        <h4>See the AI tools in 40 seconds</h4>
+        <p>One made-up day at a club: an outing quote, golfer questions, open tee times, membership inquiries, a member who has stopped coming, an invoice that doesn't match and the day's numbers. Your staff make the decisions.</p>
+        <p class="demo-note">The club and every number are samples. These tools are in development and not live at a club yet.</p>
+      </SampleVideo>
     </div>
   </section>
 
@@ -79,7 +84,17 @@ const preview = sample.checks.slice(0, 5);
         <p class="lead">A golfer can run into the first three from outside, so the free audit covers them. The other six only show up in a club's own records.</p>
       </div>
       <ol class="holes">
-        {holes.map((h, i) => <Hole hole={h} n={i + 1}>{h.title.startsWith('Outing') && <OutingDemo />}</Hole>)}
+        {holes.map((h, i) => (
+          <Hole hole={h} n={i + 1}>
+            {h.title.startsWith('Outing') && (
+              <SampleVideo name="outing-demo" label="Sample video of the outings tool" tall={[540, 720]}>
+                <h4>See a sample outing, start to finish</h4>
+                <p>In 23 seconds: an outing inquiry comes in, a quote is drafted from the club's rate card with three open dates, and the organizer picks one. The deposit request waits for staff approval.</p>
+                <p class="demo-note">This is a sample of what we're building. The club, the customer and every number are made up, and the tool isn't live at a club yet.</p>
+              </SampleVideo>
+            )}
+          </Hole>
+        ))}
       </ol>
       <details class="more-holes">
         <summary><span><b>Six more, from your own records</b> <span class="which">{recordHoles.map((h) => h.title).join(' · ')}</span></span></summary>

@@ -1,0 +1,16 @@
+---
+// A sample video in two cuts: tall on phones, wide on larger screens (global.css
+// picks one). Each loads only when someone presses play. Files are
+// public/media/<name>-tall|wide.mp4, each with a .jpg cover.
+interface Props { name: string; label: string; tall: [number, number]; wide?: [number, number] }
+const { name, label, tall, wide = [1280, 720] } = Astro.props;
+const cuts = [{ cut: 'tall', size: tall }, { cut: 'wide', size: wide }];
+---
+<div class="demo">
+  {cuts.map(({ cut, size: [w, h] }) => (
+    <video class={cut} controls playsinline preload="none" poster={`/media/${name}-${cut}.jpg`} width={w} height={h} style={`aspect-ratio: ${w} / ${h}`} aria-label={label} aria-describedby={`${name}-text`}>
+      <source src={`/media/${name}-${cut}.mp4`} type="video/mp4" />
+    </video>
+  ))}
+  <div id={`${name}-text`}><slot /></div>
+</div>
