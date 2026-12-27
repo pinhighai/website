@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Founder from '../components/Founder.astro';
+import Hole from '../components/Hole.astro';
 import { site, cta } from '../data/site';
-import { mission } from '../data/mission';
-import { holes, day, steps, scorecard, pricing, faqs } from '../data/home';
+import { team } from '../data/team';
+import { sample } from '../data/sampleAudit';
+import { holes, recordHoles, day, steps, audit, next, faqs } from '../data/home';
 
-const hoursReturned = scorecard.hours.reduce((sum, h) => sum + h.value, 0);
-const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
+const preview = sample.checks.slice(0, 5);
 ---
 <Base>
   <section class="hero" aria-labelledby="hero-h">
@@ -22,32 +24,50 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
       <p class="lead">Start with a free audit of how golfers find, call and book your club. We rebuild club websites today, and we're building AI tools for the work your staff never gets to.</p>
       <div class="actions">
         <a href="#contact" class="btn btn-primary" data-interest="audit">{cta.label}</a>
-        <a href="#numbers" class="btn btn-ghost">Run your numbers</a>
+        <a href="/sample-audit/" class="btn btn-ghost">See a sample report</a>
       </div>
     </div>
   </section>
 
-  <section id="time" class="band-ivory" aria-labelledby="time-h">
+  <section id="pricing" class="band-ivory" aria-labelledby="pricing-h">
     <div class="wrap section">
-      <div class="time-head">
-        <h2 id="time-h" class="h2">{mission.heading}</h2>
-        <p class="lead">So we want to give your team theirs back. The tools we're building will take a first pass at missed calls, follow-ups and reports, and those hours can go where a person makes the difference. Here is how a future Tuesday could look.</p>
+      <div class="section-head">
+        <h2 id="pricing-h" class="h2">Start with a free audit.</h2>
+        <p class="lead">Before you pay for anything, see how your club looks to the golfers trying to book it.</p>
       </div>
-      <div class="day" role="table" aria-label="An example Tuesday">
-        <div class="day-row day-cols" role="row">
-          <span role="columnheader"><span class="sr-only">Time</span></span>
-          <span role="columnheader">What AI would handle</span>
-          <span role="columnheader">Where your people could be</span>
+      <div class="pricing">
+        <div class="audit-offer">
+          <h3>Golf course audit</h3>
+          <div class="amount">Free</div>
+          <p>{audit.body}</p>
+          <ul>{audit.includes.map((x) => <li>{x}</li>)}</ul>
+          <a href="/?interest=audit#contact" data-interest="audit" class="btn">{cta.label}</a>
         </div>
-        {day.map((d) => (
-          <div class="day-row" role="row">
-            <span class="time" role="rowheader">{d.time}</span>
-            <p class="ai" role="cell">{d.ai}</p>
-            <p class="person" role="cell"><b class="meanwhile">Meanwhile: </b>{d.person}</p>
-          </div>
-        ))}
+        <div class="report-page">
+            <p class="report-title">Sample audit report for a made-up course</p>
+            <p class="report-big"><strong>{sample.percent}%</strong> {sample.club}</p>
+            <ul class="report-bars">
+              {preview.map((c) => (
+                <li><span>{c.name}</span><span class="v">{c.score === null ? 'Not tested' : `${c.score} of 5`}</span><i><b style={`width: ${((c.score ?? 0) / 5) * 100}%`}></b></i></li>
+              ))}
+            </ul>
+            <p class="report-fix"><span>First thing to fix</span> {sample.fixes[0].title}</p>
+            <a href="/sample-audit/" class="btn btn-ghost btn-sm">Read the whole sample</a>
+        </div>
       </div>
-      <p class="more-link"><a href="/about/#mission">Read our mission</a></p>
+      <h3 class="then">After the audit, if you want more</h3>
+      <p class="then-note">Each is scoped after the audit, and you can take one without the other.</p>
+      <ul class="engagements">
+        {next.map((e) => (
+          <li>
+            <div>
+              <h4>{e.title} <span class:list={['status', { ready: e.ready }]}>{e.status}</span></h4>
+              <p>{e.body}</p>
+            </div>
+            <a href={`/?interest=${e.interest}#contact`} data-interest={e.interest} class="btn btn-ghost btn-sm">{e.cta}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -55,18 +75,17 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section">
       <div class="section-head">
         <h2 id="leaks-h" class="h2">Nine holes where clubs lose money.</h2>
-        <p class="lead">The free audit covers the ones a golfer can see from outside. The rest need your own records, so we only look if you ask us to. Website rebuilds are available now. The AI tools are in development, and we'll tell you honestly what's ready, what's close and what isn't.</p>
+        <p class="lead">A golfer can run into the first three from outside, so the free audit covers them. The other six only show up in a club's own records.</p>
       </div>
       <ol class="holes">
-        {holes.map((h, i) => (
-          <li>
-            <span class="n"><span class="sr-only">Hole </span>{i + 1}</span>
-            <div class="leak"><h3>{h.title}</h3><p>{h.body}</p></div>
-            <div class="fix"><h4>{h.fix}</h4><p>{h.how}</p></div>
-            <p class="metric"><span>The number to watch</span> {h.metric}</p>
-          </li>
-        ))}
+        {holes.map((h, i) => <Hole hole={h} n={i + 1} />)}
       </ol>
+      <details class="more-holes">
+        <summary><span><b>Six more, from your own records</b> <span class="which">{recordHoles.map((h) => h.title).join(' · ')}</span></span></summary>
+        <ol class="holes" start={holes.length + 1}>
+          {recordHoles.map((h, i) => <Hole hole={h} n={holes.length + i + 1} />)}
+        </ol>
+      </details>
     </div>
   </section>
 
@@ -74,7 +93,7 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section">
       <div class="section-head">
         <h2 id="numbers-h" class="h2">What is it costing you?</h2>
-        <p class="lead">Put in rough numbers for your club. The math updates as you type and stays in your browser.</p>
+        <p class="lead">Put in rough numbers for your club. The math updates as you type, and nothing is sent unless you add it to your request.</p>
       </div>
       <Calculator />
     </div>
@@ -88,48 +107,18 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
           {steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
         </ol>
       </div>
-      <figure class="report" aria-labelledby="report-cap">
-        <div class="report-page">
-          <p class="report-title">Sample monthly scorecard</p>
-          <p class="report-big"><strong>{hoursReturned}</strong> hours returned to your team</p>
-          <ul class="report-bars">
-            {scorecard.hours.map((h) => (
-              <li><span>{h.label}</span><span class="v">{h.value}</span><i style={`width: ${(h.value / mostHours) * 100}%`}></i></li>
-            ))}
-          </ul>
-          <p class="report-also">Also tracked for your club</p>
-          <ul class="report-list">{scorecard.numbers.map((n) => <li>{n}</li>)}</ul>
-        </div>
-        <figcaption id="report-cap">The figures are made up to show the layout. They are not client results.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="pricing" aria-labelledby="pricing-h">
-    <div class="wrap section">
-      <div class="section-head">
-        <h2 id="pricing-h" class="h2">Start with a free audit.</h2>
-        <p class="lead">Everything else is scoped after the audit, based on the systems you run and what you choose.</p>
-      </div>
-      <div class="pricing">
-        <div class="audit-offer">
-          <h3>{pricing.audit.label}</h3>
-          <div class="amount">{pricing.audit.price}</div>
-          <p>{pricing.audit.body}</p>
-          <ul>{pricing.audit.includes.map((x) => <li>{x}</li>)}</ul>
-          <a href="/?interest=audit#contact" data-interest="audit" class="btn">{cta.label}</a>
-        </div>
-        <ul class="engagements">
-          {pricing.engagements.map((e) => (
+      <div id="time">
+        <h3 class="day-title">What a future Tuesday could look like</h3>
+        <p class="day-intro">An example of what the tools we're building are meant to do.</p>
+        <ol class="day">
+          {day.map((d) => (
             <li>
-              <div>
-                <h3>{e.title}</h3>
-                <p>{e.body}</p>
-              </div>
-              <a href={`/?interest=${e.interest}#contact`} data-interest={e.interest} class="btn btn-ghost btn-sm">{e.cta}</a>
+              <span class="time">{d.time}</span>
+              <p class="ai">{d.ai}</p>
+              <p class="person"><b>Meanwhile:</b> {d.person}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </div>
   </section>
@@ -147,8 +136,15 @@ const mostHours = Math.max(...scorecard.hours.map((h) => h.value));
     <div class="wrap section contact-grid">
       <div class="contact-copy">
         <h2 id="contact-h" class="h2">See what your club is leaving on the course.</h2>
-        <p class="lead">Request a free audit. You keep the report whether you work with us or not.</p>
-        <p class="lead">Built by golfers who build AI. {site.location}</p>
+        <ol class="after">
+          <li><b>We reply</b> within one business day.</li>
+          <li><b>We check your club</b> from the outside. You don't need to prepare anything.</li>
+          <li><b>We walk you through it</b> in 20 minutes, and the report is yours to keep.</li>
+        </ol>
+        <div class="founders">
+          <ul>{team.map((p) => <li><Founder person={p} size={64} /><span>{p.name}</span></li>)}</ul>
+          <p>You'll deal directly with one of the three of us. {site.location} <a href="/about/">Meet the founders</a></p>
+        </div>
       </div>
       <ContactForm />
     </div>

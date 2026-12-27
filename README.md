@@ -18,11 +18,12 @@ Needs Node 22 or newer.
 | What | File |
 | --- | --- |
 | Company email, phone, nav links, main button label | `src/data/site.ts` |
-| Homepage copy, leaks, calculator examples, pricing, FAQ | `src/data/home.ts` |
+| Homepage copy, leaks, calculator examples, offers, FAQ | `src/data/home.ts` |
 | Founders, bios and headshots | `src/data/team.ts`, photos in `public/team/` |
 | Homepage layout | `src/pages/index.astro` |
 | Hero golf hole drawing | `src/scripts/hole.ts` |
 | Leak calculator | `src/components/Calculator.astro` |
+| Sample audit report (made-up course) | `src/data/sampleAudit.ts`, `src/pages/sample-audit.astro` |
 | About us and mission statement | `src/pages/about.astro` |
 | Audit request form | `src/components/ContactForm.astro` |
 | Email opt-out page and its confirmation | `src/pages/unsubscribe.astro`, `src/pages/unsubscribed.astro` |
@@ -33,13 +34,13 @@ Needs Node 22 or newer.
 
 Brand: Clubhouse green `#13251C`, Rough `#1A3026`, Brass `#C9A86A` (dark brass `#7B5D2B` on ivory, for contrast), Ivory `#F4F1E8`, Sage `#BCC6BE`. Manrope for headlines, Inter for everything else. Fonts are self-hosted through Fontsource (Latin subset only, declared and preloaded in `src/layouts/Base.astro`), so there are no Google Fonts calls.
 
-Pricing shows "Scoped after the audit" until real prices are set. Email and phone are blank in `site.ts` and hidden until filled in.
+No prices are shown: the homepage says once that everything after the audit is scoped first. Email and phone are blank in `site.ts` and hidden until filled in.
 
-**Headshots:** drop a portrait photo (about 800×1000px) in `public/team/` and set `photo` for that person in `src/data/team.ts`. Until then a monogram tile is shown.
+**Headshots:** drop a square photo (at least 400×400px, face centered) in `public/team/` and set `photo` for that person in `src/data/team.ts`. Until then a monogram tile is shown.
 
 **Site address:** canonical links, share tags and the sitemap use Netlify's `URL` build variable, which is the site's primary domain. It's `pinhighai.netlify.app` today and switches to `pinhighai.com` automatically once that domain is set as primary in Netlify. Set `SITE_URL` in Netlify to override it.
 
-**Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `public`, `private`, `website`, `unsure`). Links from social pages can say where the visitor came from, e.g. `/?ref=instagram#contact`; it arrives with the form as `source`. `src/scripts/links.ts` carries `ref` from page to page and keeps section links from reloading the page, which would wipe the form and calculator.
+**Form:** with JavaScript the form validates in place, sends in the background, shows a sending state and keeps what was typed if sending fails; without JavaScript it posts normally. Links can preselect the request type, e.g. `/?interest=website#contact` (values: `audit`, `website`, `ai`, `unsure`; older links with `public` or `private` select `ai`). Links from social pages can say where the visitor came from, e.g. `/?ref=instagram#contact`; it arrives with the form as `source`. `src/scripts/links.ts` carries `ref` from page to page and keeps section links from reloading the page, which would wipe the form and calculator.
 
 **Unsubscribe form:** `/unsubscribe/` is linked from the footer of every outreach email. It is hidden from search engines and the site menu. Submissions land in Netlify under Forms > `unsubscribe`, separate from audit requests; mark each one as opted out in the prospect tracker within 10 business days. Keep the page working for at least 30 days after the last outreach email.
 

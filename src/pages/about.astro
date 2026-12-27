@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Founder from '../components/Founder.astro';
 import Mark from '../components/Mark.astro';
 import { cta } from '../data/site';
 import { team } from '../data/team';
-import { mission, timeSteps, timeByRole } from '../data/mission';
+import { mission, timeByRole } from '../data/mission';
 
 const principles = [
   { title: 'Think like an owner', body: "We start with your club, not our product. If we don't think something will pay for itself, we'll tell you." },
@@ -14,12 +15,42 @@ const principles = [
 ---
 <Base
   title="About us"
-  description="Meet the three founders of Pinhigh AI. We rebuild golf club websites and we're building AI for the work that doesn't need a person, so staff get time back for members and golfers."
+  description="Meet the three founders of Pinhigh AI. We audit and rebuild golf club websites, and we're building AI to give club staff time back."
 >
   <section aria-labelledby="about-h">
     <div class="wrap about-hero">
-      <h1 id="about-h" class="h1">Great clubs deserve the same intelligence as great companies.</h1>
-      <p class="lead">Golf clubs run on tradition, relationships and a staff that does too much by hand. We're building AI to take the routine work off their hands, without losing what makes them a club.</p>
+      <h1 id="about-h" class="h1">Three golfers fixing what golfers trip over.</h1>
+      <p class="lead">We audit and rebuild golf club websites, and we're building AI to take routine work off club staff. Pinhigh AI is new, small and based in Pennsylvania.</p>
+    </div>
+  </section>
+
+  <section class="band-deep" aria-labelledby="team-h">
+    <div class="wrap section">
+      <div class="section-head">
+        <h2 id="team-h" class="h2">Avid golfers from Philadelphia.</h2>
+        <p class="lead">We've lived in and around Philly our whole lives, and we've played a lot of its courses. When we're not building, we're usually playing. We're new, so our first clubs will work directly with the three of us.</p>
+      </div>
+      <ul class="team">
+        {team.map((p) => (
+          <li>
+            <Founder person={p} />
+            <h3>{p.name}</h3>
+            <p class="role">{p.role}</p>
+            <p>{p.bio}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-h">
+    <div class="wrap section two-col">
+      <h2 id="story-h" class="h2">Started on the course.</h2>
+      <div class="prose">
+        <p>We play the game, and we build AI. The more courses we played, the more we noticed the same things: phones that ring out on a Saturday morning, outing inquiries that wait days for a reply, and websites that make it hard to book.</p>
+        <p>Clubs already have software for tee sheets, point of sale and billing. What's often missing is someone looking at the business as a whole and asking where the money is leaking and what could run on its own.</p>
+        <p>That's why we started Pinhigh AI: to work with the systems a club already runs, put AI on the repetitive work, and give owners and GMs a clear view of the numbers that drive revenue.</p>
+      </div>
     </div>
   </section>
 
@@ -35,9 +66,6 @@ const principles = [
         <h2 id="time-h" class="h2">{mission.heading}</h2>
         <div class="prose">{mission.paragraphs.map((t) => <p>{t}</p>)}</div>
       </div>
-      <ul class="thirds">
-        {timeSteps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
-      </ul>
     </div>
   </section>
 
@@ -56,38 +84,6 @@ const principles = [
     </div>
   </section>
 
-  <section aria-labelledby="story-h">
-    <div class="wrap section two-col">
-      <h2 id="story-h" class="h2">Started on the course.</h2>
-      <div class="prose">
-        <p>We play the game, and we build AI. The more courses we played, the more we noticed the same things: phones that ring out on a Saturday morning, outing inquiries that wait days for a reply, and websites that make it hard to book.</p>
-        <p>Clubs already have software for tee sheets, point of sale and billing. What's often missing is someone looking at the business as a whole and asking where the money is leaking and what could run on its own.</p>
-        <p>That's why we started Pinhigh AI: to work with the systems a club already runs, put AI on the repetitive work, and give owners and GMs a clear view of the numbers that drive revenue.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-deep" aria-labelledby="team-h">
-    <div class="wrap section">
-      <div class="section-head">
-        <h2 id="team-h" class="h2">Avid golfers from Philadelphia.</h2>
-        <p class="lead">We've lived in and around Philly our whole lives, and we've played a lot of its courses. When we're not building, we're usually playing. We're new, so our first clubs will work directly with the three of us.</p>
-      </div>
-      <ul class="team">
-        {team.map((p) => (
-          <li>
-            {p.photo
-              ? <img class="photo" src={p.photo} alt={`Portrait of ${p.name}`} width="800" height="1000" loading="lazy" />
-              : <span class="initials" aria-hidden="true">{p.initials}</span>}
-            <h3>{p.name}</h3>
-            <p class="role">{p.role}</p>
-            <p>{p.bio}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <section aria-labelledby="principles-h">
     <div class="wrap section">
       <h2 id="principles-h" class="h2">How we work</h2>
@@ -99,7 +95,7 @@ const principles = [
 
   <section class="band-brass" aria-labelledby="why-h">
     <div class="wrap section why">
-      <Mark size={200} label="Pinhigh AI crosshair mark" />
+      <Mark size={132} label="Pinhigh AI crosshair mark" />
       <div>
         <h2 id="why-h" class="h2">Why "Pinhigh"</h2>
         <p>In golf, a shot that finishes pin high has the distance exactly right, level with the flag. That's what we want for every club we work with: decisions made with the right numbers, so the next move is a short one.</p>

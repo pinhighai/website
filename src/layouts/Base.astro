@@ -9,7 +9,7 @@ import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Free golf course audits and website rebuilds`;
 const origin = Astro.site!;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const ogImage = new URL('/og.png', origin).href;

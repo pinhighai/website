@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { cta } from '../data/site';
+import { sample } from '../data/sampleAudit';
+---
+<Base title="Sample golf course audit" description="See what a free Pinhigh AI audit looks like: nine checks scored from 0 to 5 and the top five fixes, shown for a made-up golf course.">
+  <section aria-labelledby="sample-h">
+    <div class="wrap about-hero">
+      <h1 id="sample-h" class="h1">What your audit will look like.</h1>
+      <p class="lead">This is a sample. {sample.club} is a made-up course, and so is every finding below. Yours will cover the same nine checks, using only what the public can see.</p>
+    </div>
+  </section>
+
+  <section class="band-ivory" aria-labelledby="score-h">
+    <div class="wrap section">
+      <div class="audit-top">
+        <p class="audit-score"><strong>{sample.percent}%</strong> <span>{sample.points} of {sample.outOf} points</span></p>
+        <div>
+          <h2 id="score-h" class="h2">{sample.club}</h2>
+          <p class="audit-place">{sample.place}. Made-up course, sample findings.</p>
+          <p class="lead">{sample.summary}</p>
+        </div>
+      </div>
+      <ol class="checks">
+        {sample.checks.map((c) => (
+          <li>
+            <h3>{c.name}</h3>
+            <p class="score">{c.score === null ? 'Not tested' : <Fragment><b>{c.score}</b> of 5</Fragment>}</p>
+            <p class="found"><b>What we found</b> {c.found}</p>
+            <p class="fix-line"><b>What to fix</b> {c.fix}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="audit-note">Each check is scored from 0 (not present) to 5 (excellent). A check we could not test is left out of the total.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="fixes-h">
+    <div class="wrap section two-col">
+      <h2 id="fixes-h" class="h2">The top five fixes, in order.</h2>
+      <ol class="fixes">{sample.fixes.map((f) => <li><h3>{f.title}</h3><p>{f.body}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="band-brass" aria-labelledby="yours-h">
+    <div class="wrap section why-solo">
+      <h2 id="yours-h" class="h2">See how your club scores.</h2>
+      <p>The audit is free, and the report is yours to keep whether you work with us or not.</p>
+      <a href={cta.href} class="btn">{cta.label}</a>
+    </div>
+  </section>
+</Base>

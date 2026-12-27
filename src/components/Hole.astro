@@ -1,0 +1,11 @@
+---
+// One of the nine leaks: what goes wrong, what we'd put on it, and the number to track.
+interface Props { hole: { title: string; body: string; fix: string; how: string; metric: string; ready?: boolean }; n: number }
+const { hole: h, n } = Astro.props;
+---
+<li>
+  <span class="n"><span class="sr-only">Hole </span>{n}</span>
+  <div class="leak"><h3>{h.title}</h3><p>{h.body}</p></div>
+  <div class="fix"><h4>{h.fix} <span class:list={['status', { ready: h.ready }]}>{h.ready ? 'Available now' : 'In development'}</span></h4><p>{h.how}</p></div>
+  <p class="metric"><span>The number to watch</span> {h.metric}</p>
+</li>

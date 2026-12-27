@@ -60,6 +60,7 @@ import { calculator as c } from '../data/home';
     let summary = '';
     let announce = 0;
     let hoursMoved = false;
+    let autoFacility = '';
 
     const update = () => {
       const type = calc.querySelector<HTMLInputElement>('[name="calc-type"]:checked')!.value;
@@ -107,7 +108,9 @@ import { calculator as c } from '../data/home';
       // Replace an earlier calculator line but keep anything they wrote.
       const own = message.value.replace(/^From the calculator.*$/m, '').trim();
       message.value = [own, summary].filter(Boolean).join('\n');
-      if (!facility.value) facility.selectedIndex = calc.querySelector<HTMLInputElement>('[name="calc-type"]:checked')!.value === 'private' ? 1 : 2;
+      // Fill in the facility, and keep it in step if they switch, but never change one they chose.
+      if (!facility.value || facility.value === autoFacility) facility.selectedIndex = calc.querySelector<HTMLInputElement>('[name="calc-type"]:checked')!.value === 'private' ? 1 : 2;
+      autoFacility = facility.value;
       facility.dispatchEvent(new Event('change')); // clears an earlier "please choose" message
       $<HTMLSelectElement>('f-interest').value = 'audit';
     });

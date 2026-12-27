@@ -1,7 +1,7 @@
 // Founders shown on the About page.
-// To add a headshot, put a JPG or PNG in public/team/ and set `photo`,
-// e.g. photo: '/team/kyle.jpg'. Until then a monogram tile is shown.
-// Portrait (4:5) photos about 800x1000px work best.
+// To add a headshot, put a square JPG (at least 400x400px, face centered) in
+// public/team/ and set `photo`, e.g. photo: '/team/kyle.jpg'. Until then a
+// monogram tile of the same size is shown.
 export const team = [
   {
     name: 'Kyle Donovan',
@@ -24,7 +24,7 @@ export const team = [
     initials: 'LD',
     role: 'Co-founder · Client relationships',
     photo: '',
-    bio: 'Luke is the first call for clubs, and keeps GMs and boards up to date. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
+    bio: 'Luke is the first call for clubs, and your contact from then on. He studied at the Fox School of Business at Temple University, and when he isn’t on the course he’s on a basketball court.',
     tags: ['Temple Fox', 'Basketball'],
   },
 ];

@@ -18,9 +18,10 @@ export const cta = {
 };
 
 export const nav = [
+  { label: 'Free audit', href: '/#pricing' },
+  { label: 'Sample report', href: '/sample-audit/' },
   { label: 'Revenue leaks', href: '/#leaks' },
   { label: 'Your numbers', href: '/#numbers' },
   { label: 'How it works', href: '/#how' },
-  { label: 'Free audit', href: '/#pricing' },
   { label: 'About', href: '/about/' },
 ];

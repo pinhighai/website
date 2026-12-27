@@ -6,9 +6,8 @@
 // and say where the visitor came from: /?ref=instagram#contact
 const interests = [
   { value: 'audit', label: 'A free audit' },
-  { value: 'public', label: 'AI for a public or daily-fee course' },
-  { value: 'private', label: 'AI for a private club' },
   { value: 'website', label: 'A website rebuild' },
+  { value: 'ai', label: 'The AI tools in development' },
   { value: 'unsure', label: 'Not sure yet' },
 ];
 const notBlank = '.*\\S.*';
@@ -84,7 +83,9 @@ const notBlank = '.*\\S.*';
 
     // Preselect the request type from ?interest=… (set by buttons around the site).
     const applyInterest = () => {
-      const want = new URLSearchParams(location.search).get('interest');
+      const asked = new URLSearchParams(location.search).get('interest');
+      // Links shared before December 2026 used public and private for the AI tools.
+      const want = asked === 'public' || asked === 'private' ? 'ai' : asked;
       if (want && Array.from(interest.options).some((o) => o.value === want)) interest.value = want;
     };
     applyInterest();

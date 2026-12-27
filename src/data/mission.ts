@@ -1,4 +1,4 @@
-// Mission and "time back" copy, shared by the About page and the homepage.
+// Mission and "time back" copy, used on the About page.
 
 export const mission = {
   statement:
@@ -9,21 +9,6 @@ export const mission = {
     "Each of those hours is an hour not spent with a member, on the first tee or on the decisions that grow the club. We're building tools to take that work off your team's plate and hand the time back, and you'll decide where it goes.",
   ],
 };
-
-export const timeSteps = [
-  {
-    title: 'Hand it off',
-    body: "Missed calls, outing inquiries, follow-ups, newsletters and month-end reports will get a first pass day and night, in your club's voice, with your staff approving what matters.",
-  },
-  {
-    title: 'Count every hour',
-    body: 'Every tool will log the work it handles. Your monthly scorecard will show the hours returned to your team next to the revenue recovered, so time saved is a number, not a promise.',
-  },
-  {
-    title: 'Put it to work',
-    body: 'Saved time only matters if it goes somewhere better. Your team will spend it where a person counts: with members, on the course and on the projects that kept getting pushed to next season.',
-  },
-];
 
 // Where the time goes instead, by role.
 export const timeByRole = [
