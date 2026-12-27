@@ -16,8 +16,8 @@ export const team = [
     initials: 'JD',
     role: 'Co-founder · Technology and AI',
     photo: '/team/jack.jpg',
-    bio: 'Jack leads technology at Pinhigh AI, from the AI agents to the club websites we design and build. He studied business at Saint Joseph’s University. Off the course you’ll find him in a men’s tennis league or on the slopes.',
-    tags: ['Saint Joseph’s', 'Tennis men’s league', 'Skier'],
+    bio: 'Jack leads technology at Pinhigh AI, from the AI agents to the club websites we design and build. He studied at the Haub School of Business at Saint Joseph’s University. Off the course you’ll find him in a men’s tennis league or on the slopes.',
+    tags: ['Saint Joseph’s Haub', 'Tennis men’s league', 'Skier'],
   },
   {
     name: 'Luke Donovan',
