@@ -1,4 +1,4 @@
-// Mission and "time back" copy, shared by the About page and the homepage.
+// Mission and "time back" copy, used on the About page.
 
 export const mission = {
   statement:
@@ -10,21 +10,6 @@ export const mission = {
   ],
 };
 
-export const timeSteps = [
-  {
-    title: 'Hand it off',
-    body: "Calls, tee time changes, outing inquiries, follow-ups, newsletters and month-end reports will be handled around the clock, in your club's voice and with your staff in the loop.",
-  },
-  {
-    title: 'Count every hour',
-    body: 'Every tool will log the work it handles. Your monthly scorecard will show the hours returned to your team next to the revenue recovered, so time saved is a number, not a promise.',
-  },
-  {
-    title: 'Put it to work',
-    body: 'Saved time only matters if it goes somewhere better. Your team will spend it where a person counts: with members, on the course and on the projects that kept getting pushed to next season.',
-  },
-];
-
 // Where the time goes instead, by role.
 export const timeByRole = [
   {
@@ -34,12 +19,12 @@ export const timeByRole = [
   },
   {
     role: 'Head golf professional',
-    less: 'Answering the shop phone and shuffling tee times.',
+    less: 'Returning missed calls and answering the same five questions.',
     more: 'Lessons, junior programs and being on the first tee.',
   },
   {
     role: 'Events and outings',
-    less: 'Chasing inquiries, deposits and headcounts.',
+    less: 'Writing quotes and chasing inquiries.',
     more: 'Selling and running the events people talk about.',
   },
   {
@@ -50,6 +35,6 @@ export const timeByRole = [
   {
     role: 'Owners and boards',
     less: 'Waiting for month-end to find out what happened.',
-    more: 'Live numbers and time to act on them.',
+    more: 'One clear view built from the reports the club already has, and time to act on it.',
   },
 ];
