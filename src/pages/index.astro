@@ -99,7 +99,17 @@ const preview = sample.checks.slice(0, 5);
       <details class="more-holes">
         <summary><span><b>Six more, from your own records</b> <span class="which">{recordHoles.map((h) => h.title).join(' · ')}</span></span></summary>
         <ol class="holes" start={holes.length + 1}>
-          {recordHoles.map((h, i) => <Hole hole={h} n={holes.length + i + 1} />)}
+          {recordHoles.map((h, i) => (
+            <Hole hole={h} n={holes.length + i + 1}>
+              {h.fix === 'Club AI Office' && (
+                <SampleVideo name="ai-office" label="Sample video of the Club AI Office tool" tall={[540, 860]}>
+                  <h4>See the office work, drafted</h4>
+                  <p>In 20 seconds: staff type two facts and get a member notice to review, an invoice that doesn't match the delivery is flagged before it's paid, and the board packet is drafted. Staff approve all of it.</p>
+                  <p class="demo-note">This is a sample of what we're building. The club and everything shown are made up, and the tool isn't live at a club yet.</p>
+                </SampleVideo>
+              )}
+            </Hole>
+          ))}
         </ol>
       </details>
     </div>
